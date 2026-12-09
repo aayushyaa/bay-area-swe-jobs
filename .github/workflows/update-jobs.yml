@@ -54,6 +54,11 @@ jobs:
             git push
           fi
 
+      - name: Stamp cache-busting asset version for Pages artifact
+        run: |
+          SHA="${GITHUB_SHA:0:8}"
+          sed -i "s/?v=[A-Za-z0-9_-]*/?v=${SHA}/g" docs/index.html
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 

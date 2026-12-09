@@ -662,7 +662,7 @@ a:hover {
 
 .chart-bar-rect {
   transform-box: fill-box;
-  transform-origin: bottom center;
+  transform-origin: 50% 100%;
   animation: barRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
   transition: filter 0.15s ease, opacity 0.15s ease;
 }
