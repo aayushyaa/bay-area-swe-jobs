@@ -29,6 +29,15 @@ class CompensationExtractionTests(unittest.TestCase):
         self.assertTrue(info.has_bonus)
         self.assertEqual(info.comp_source, "posting_text")
 
+    def test_extracts_google_commaless_salary_bonus_equity(self) -> None:
+        text = "US: $147000 - $210000 (USD) + 15% bonus target + equity + benefits"
+        info = extract_compensation_from_text(text)
+        self.assertEqual(info.salary_min, 147_000)
+        self.assertEqual(info.salary_max, 210_000)
+        self.assertTrue(info.has_equity)
+        self.assertTrue(info.has_bonus)
+        self.assertEqual(info.comp_source, "posting_text")
+
     def test_does_not_assign_base_salary_to_equity_when_equity_precedes_base(self) -> None:
         text = "Total rewards includes bonus, equity, and base salary $187,200 - $234,000 USD."
         info = extract_compensation_from_text(text)
@@ -102,8 +111,11 @@ class FiscalCalendarConfigTests(unittest.TestCase):
         cfg_path = Path(__file__).resolve().parent.parent / "config" / "companies.json"
         companies = json.loads(cfg_path.read_text(encoding="utf-8"))["companies"]
         by_name = {c["name"]: c for c in companies}
+        self.assertEqual(by_name["Apple"].get("fiscal_year_start_month"), 10)
         self.assertEqual(by_name["NVIDIA"].get("fiscal_year_start_month"), 2)
         self.assertEqual(by_name["Microsoft"].get("fiscal_year_start_month"), 7)
+        self.assertIn("Google", by_name)
+        self.assertIn("Meta", by_name)
         self.assertEqual(by_name["Qualcomm"].get("fiscal_year_start_month"), 10)
         self.assertEqual(by_name["Broadcom"].get("fiscal_year_start_month"), 11)
         for c in companies:

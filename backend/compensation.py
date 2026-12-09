@@ -22,12 +22,12 @@ class CompensationInfo:
 _TAG_RE = re.compile(r"<[^>]+>")
 _WS_RE = re.compile(r"\s+")
 
-# Dollar range patterns: "$180,000 - $260,000", "$180K – $260K", "$180,000 to $260,000", "$200k-$250k"
+# Dollar range patterns: "$180,000 - $260,000", "$147000 - $210000", "$180K – $260K", "$180,000 to $260,000"
 _RANGE_RE = re.compile(
-    r"(?:US)?\$\s*(\d{2,3}(?:,\d{3})+|\d{2,3}(?:\.\d+)?\s*[kK])\b"
+    r"(?:US)?\$\s*(\d{2,3}(?:,\d{3})+|\d{5,7}|\d{2,3}(?:\.\d+)?\s*[kK])\b"
     r"(?:\s*(?:USD|per\s+year|/yr|/year|annually))?"
     r"\s*(?:-|–|—|to|up\s+to)\s*"
-    r"(?:US)?\$\s*(\d{2,3}(?:,\d{3})+|\d{2,3}(?:\.\d+)?\s*[kK])\b",
+    r"(?:US)?\$\s*(\d{2,3}(?:,\d{3})+|\d{5,7}|\d{2,3}(?:\.\d+)?\s*[kK])\b",
     re.IGNORECASE,
 )
 
@@ -71,8 +71,8 @@ _EQUITY_RANGE_RE = re.compile(
 )
 
 _BONUS_RE = re.compile(
-    r"\b(annual\s+bonus|performance\s+bonus|target\s+bonus|discretionary\s+bonus|"
-    r"cash\s+bonus|sign-?on\s+bonus|bonus\s+eligible|plus\s+bonus|\+\s*bonus)\b",
+    r"\b(annual\s+bonus|performance\s+bonus|target\s+bonus|bonus\s+target|discretionary\s+bonus|"
+    r"cash\s+bonus|sign-?on\s+bonus|bonus\s+eligible|plus\s+bonus|\+\s*\d+%\s*bonus|\+\s*bonus)\b",
     re.IGNORECASE,
 )
 

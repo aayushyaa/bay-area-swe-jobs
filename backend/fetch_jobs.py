@@ -21,8 +21,8 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG = ROOT_DIR / "config" / "companies.json"
 DEFAULT_OUT_DIR = ROOT_DIR / "docs" / "data"
 
-# Providers with strict shared-IP rate limits run on a single sequential lane
-SERIAL_ATS = {"workday", "eightfold", "amazon"}
+# Providers with strict shared-IP rate limits or multi-page HTML/GraphQL run on a polite sequential lane
+SERIAL_ATS = {"workday", "eightfold", "amazon", "apple", "meta", "google"}
 
 
 def make_job_id(company: str, ats: str, external_id: str) -> str:

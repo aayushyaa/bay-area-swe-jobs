@@ -1,6 +1,9 @@
 {
   "description": "Curated registry of San Francisco Bay Area tech companies using public ATS/career APIs. Add any company with a Greenhouse, Ashby, Lever, SmartRecruiters, Workday, Eightfold, or Amazon connector.",
   "companies": [
+    {"name": "Apple", "ats": "apple", "category": "Big Tech", "careers_url": "https://jobs.apple.com", "fiscal_year_start_month": 10},
+    {"name": "Google", "ats": "google", "category": "Big Tech", "careers_url": "https://www.google.com/about/careers/applications/"},
+    {"name": "Meta", "ats": "meta", "category": "Big Tech", "careers_url": "https://www.metacareers.com"},
     {"name": "Amazon", "ats": "amazon", "category": "Big Tech", "careers_url": "https://www.amazon.jobs"},
     {"name": "Microsoft", "ats": "eightfold", "mode": "pcsx", "host": "apply.careers.microsoft.com", "domain": "microsoft.com", "category": "Big Tech", "careers_url": "https://careers.microsoft.com", "fiscal_year_start_month": 7},
     {"name": "Netflix", "ats": "eightfold", "mode": "apply_v2", "host": "explore.jobs.netflix.net", "domain": "netflix.com", "category": "Big Tech", "careers_url": "https://jobs.netflix.com"},

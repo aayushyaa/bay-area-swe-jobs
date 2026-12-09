@@ -6,7 +6,9 @@ import unittest
 from datetime import datetime, timedelta, timezone
 
 from backend.connectors.amazon import _parse_amazon_date, _parse_amazon_location_entry
+from backend.connectors.apple import _parse_apple_iso, extract_apple_hydration_jobs
 from backend.connectors.eightfold import _epoch_sec_to_iso
+from backend.connectors.google import extract_google_jobs_from_html
 from backend.connectors.workday import _location_from_external_path, _parse_posted_on
 from backend.models import Job
 from backend.state import merge_and_tag_jobs, update_history
@@ -188,6 +190,29 @@ class ConnectorParserTests(unittest.TestCase):
         iso_dt, prec_dt = _epoch_sec_to_iso(1796778005)  # 01:00:05 UTC
         self.assertEqual(prec_dt, "datetime")
         self.assertTrue(iso_dt and iso_dt.endswith("T01:00:05Z"))
+
+    def test_apple_iso_and_hydration_parser(self) -> None:
+        self.assertEqual(
+            _parse_apple_iso("2026-12-09T06:23:18.340419014Z"),
+            "2026-12-09T06:23:18.340419Z",
+        )
+        payload = '{"loaderData":{"search":{"totalRecords":1,"searchResults":[{"positionId":"2001","postingTitle":"iOS Software Engineer"}]}}}'
+        escaped = payload.replace('"', '\\"')
+        html = f'<script>window.__staticRouterHydrationData = JSON.parse("{escaped}");</script>'
+        items, total = extract_apple_hydration_jobs(html)
+        self.assertEqual(total, 1)
+        self.assertEqual(items[0]["positionId"], "2001")
+
+    def test_google_callback_parser(self) -> None:
+        pad = "https://www.google.com/about/careers " + ("x" * 2000)
+        html = (
+            "<script>AF_initDataCallback({key: 'ds:1', hash: '2', "
+            f'data:[[["12345","Software Engineer, Cloud","{pad}"]],null,587,20], '
+            "sideChannel:{}});</script>"
+        )
+        items, total = extract_google_jobs_from_html(html)
+        self.assertEqual(total, 587)
+        self.assertEqual(items[0][0], "12345")
 
 
 if __name__ == "__main__":
