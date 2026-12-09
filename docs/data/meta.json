@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-09T05:38:31.126756Z",
-  "duration_seconds": 106.3,
-  "total_jobs": 1368,
+  "updated_at": "2026-12-09T05:41:13.886825Z",
+  "duration_seconds": 104.5,
+  "total_jobs": 1380,
   "new_24h": 23,
-  "new_7d": 80,
+  "new_7d": 82,
   "swe_count": 758,
-  "senior_swe_count": 610,
+  "senior_swe_count": 622,
   "companies_monitored": 186,
   "companies_hiring": 110,
   "sources_ok": 184,
@@ -13,7 +13,7 @@
   "carried_forward": 4,
   "by_region": {
     "San Francisco": 589,
-    "South Bay": 468,
+    "South Bay": 480,
     "Peninsula": 281,
     "Bay Area": 20,
     "East Bay": 10
@@ -25,8 +25,8 @@
     "Robotics & Autonomous": 155,
     "Fintech": 132,
     "Data & AI": 82,
+    "AI & Semiconductors": 81,
     "Enterprise SaaS": 70,
-    "AI & Semiconductors": 69,
     "Security": 41,
     "Cloud & Infra": 39,
     "Developer Tools": 16,
@@ -1013,8 +1013,8 @@
       "ats": "workday",
       "careers_url": "https://www.nvidia.com/en-us/about-nvidia/careers/",
       "ok": true,
-      "raw_count": 60,
-      "matched_count": 37
+      "raw_count": 80,
+      "matched_count": 49
     },
     {
       "name": "Okta",
@@ -1436,7 +1436,7 @@
       "ats": "lever",
       "careers_url": "https://www.lifeatspotify.com/jobs",
       "ok": true,
-      "raw_count": 26,
+      "raw_count": 0,
       "matched_count": 0
     },
     {
@@ -1643,7 +1643,7 @@
       "ats": "smartrecruiters",
       "careers_url": "https://jobs.westerndigital.com",
       "ok": true,
-      "raw_count": 267,
+      "raw_count": 268,
       "matched_count": 1
     },
     {
