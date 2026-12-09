@@ -1,35 +1,35 @@
 {
-  "updated_at": "2026-12-09T06:02:19.088864Z",
-  "duration_seconds": 147.4,
-  "total_jobs": 1382,
+  "updated_at": "2026-12-09T06:07:23.209490Z",
+  "duration_seconds": 127.2,
+  "total_jobs": 1376,
   "new_24h": 24,
   "new_7d": 83,
-  "swe_count": 760,
-  "senior_swe_count": 622,
+  "swe_count": 758,
+  "senior_swe_count": 618,
   "jobs_with_salary": 976,
   "jobs_with_equity": 1125,
   "median_base_swe": 244500,
   "median_base_senior": 213000,
   "companies_monitored": 186,
   "companies_hiring": 110,
-  "sources_ok": 182,
-  "sources_failed": 4,
-  "carried_forward": 2,
+  "sources_ok": 183,
+  "sources_failed": 3,
+  "carried_forward": 51,
   "by_region": {
     "San Francisco": 589,
-    "South Bay": 480,
+    "South Bay": 474,
     "Peninsula": 283,
     "Bay Area": 20,
     "East Bay": 10
   },
   "by_category": {
     "AI / ML": 358,
-    "Big Tech": 242,
+    "Big Tech": 237,
     "Consumer": 157,
     "Robotics & Autonomous": 156,
     "Fintech": 132,
     "Data & AI": 83,
-    "AI & Semiconductors": 81,
+    "AI & Semiconductors": 80,
     "Enterprise SaaS": 70,
     "Security": 41,
     "Cloud & Infra": 39,
@@ -304,10 +304,9 @@
       "ats": "workday",
       "careers_url": "https://www.broadcom.com/company/careers",
       "fiscal_year_start_month": 11,
-      "ok": false,
+      "ok": true,
       "raw_count": 0,
-      "matched_count": 0,
-      "error": "HTTPError: HTTP Error 429: HTTP Error 429"
+      "matched_count": 0
     },
     {
       "name": "Buildkite",
@@ -817,7 +816,7 @@
       "careers_url": "https://jobs.intel.com",
       "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 60,
+      "raw_count": 80,
       "matched_count": 4
     },
     {
@@ -926,10 +925,9 @@
       "ats": "workday",
       "careers_url": "https://www.marvell.com/company/careers.html",
       "fiscal_year_start_month": 2,
-      "ok": false,
-      "raw_count": 0,
-      "matched_count": 0,
-      "error": "HTTPError: HTTP Error 429: HTTP Error 429"
+      "ok": true,
+      "raw_count": 20,
+      "matched_count": 0
     },
     {
       "name": "Match Group",
@@ -978,8 +976,8 @@
       "careers_url": "https://careers.microsoft.com",
       "fiscal_year_start_month": 7,
       "ok": true,
-      "raw_count": 116,
-      "matched_count": 29
+      "raw_count": 100,
+      "matched_count": 24
     },
     {
       "name": "Miro",
@@ -1127,9 +1125,10 @@
       "ats": "workday",
       "careers_url": "https://www.nvidia.com/en-us/about-nvidia/careers/",
       "fiscal_year_start_month": 2,
-      "ok": true,
-      "raw_count": 80,
-      "matched_count": 49
+      "ok": false,
+      "raw_count": 0,
+      "matched_count": 49,
+      "error": "HTTPError: HTTP Error 429: HTTP Error 429"
     },
     {
       "name": "Okta",
@@ -1338,8 +1337,8 @@
       "careers_url": "https://careers.qualcomm.com",
       "fiscal_year_start_month": 10,
       "ok": true,
-      "raw_count": 120,
-      "matched_count": 3
+      "raw_count": 60,
+      "matched_count": 2
     },
     {
       "name": "Quora",
