@@ -3,21 +3,22 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
-from typing import List, Optional, Set
+from typing import List, Optional, Set, Tuple
 from urllib.parse import urlencode
 
 from backend.http_client import request_json
 from backend.models import CompanyConfig, RawJob
 
 
-def _epoch_sec_to_iso(ts: Optional[int]) -> Optional[str]:
+def _epoch_sec_to_iso(ts: Optional[int]) -> Tuple[Optional[str], str]:
     if not ts or not isinstance(ts, (int, float)):
-        return None
+        return (None, "none")
     try:
         dt = datetime.fromtimestamp(float(ts), tz=timezone.utc)
-        return dt.isoformat().replace("+00:00", "Z")
+        precision = "date" if int(ts) % 86400 == 0 else "datetime"
+        return (dt.isoformat().replace("+00:00", "Z"), precision)
     except (ValueError, OSError):
-        return None
+        return (None, "none")
 
 
 def _fetch_apply_v2(host: str, domain: str) -> List[RawJob]:
@@ -57,6 +58,7 @@ def _fetch_apply_v2(host: str, domain: str) -> List[RawJob]:
             if primary_loc and primary_loc not in locs:
                 locs.insert(0, primary_loc)
 
+            posted_at, precision = _epoch_sec_to_iso(pos.get("t_create") or pos.get("t_update"))
             raw_jobs.append(
                 RawJob(
                     external_id=job_id,
@@ -64,7 +66,8 @@ def _fetch_apply_v2(host: str, domain: str) -> List[RawJob]:
                     url=job_url,
                     location=primary_loc,
                     department=(pos.get("department") or "").strip(),
-                    posted_at=_epoch_sec_to_iso(pos.get("t_create") or pos.get("t_update")),
+                    posted_at=posted_at,
+                    posted_at_precision=precision,
                     all_locations=locs,
                 )
             )
@@ -126,6 +129,7 @@ def _fetch_pcsx(host: str, domain: str) -> List[RawJob]:
             work_opt = (pos.get("workLocationOption") or "").strip()
             workplace = work_opt.capitalize() if work_opt else ""
 
+            posted_at, precision = _epoch_sec_to_iso(pos.get("postedTs") or pos.get("creationTs"))
             raw_jobs.append(
                 RawJob(
                     external_id=job_id,
@@ -133,7 +137,8 @@ def _fetch_pcsx(host: str, domain: str) -> List[RawJob]:
                     url=pos_url,
                     location=primary_loc,
                     department=(pos.get("department") or "").strip(),
-                    posted_at=_epoch_sec_to_iso(pos.get("postedTs") or pos.get("creationTs")),
+                    posted_at=posted_at,
+                    posted_at_precision=precision,
                     workplace_type=workplace,
                     all_locations=locs,
                 )

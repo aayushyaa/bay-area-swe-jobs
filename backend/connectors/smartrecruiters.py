@@ -58,6 +58,7 @@ def fetch_smartrecruiters(company: CompanyConfig) -> List[RawJob]:
             company_id = (item.get("company") or {}).get("identifier") or company.slug
             job_url = f"https://jobs.smartrecruiters.com/{company_id}/{job_id}"
 
+            posted = _parse_iso(item.get("releasedDate"))
             raw_jobs.append(
                 RawJob(
                     external_id=job_id,
@@ -65,7 +66,8 @@ def fetch_smartrecruiters(company: CompanyConfig) -> List[RawJob]:
                     url=job_url,
                     location=location,
                     department=department,
-                    posted_at=_parse_iso(item.get("releasedDate")),
+                    posted_at=posted,
+                    posted_at_precision="datetime" if posted else "none",
                     workplace_type=workplace,
                 )
             )

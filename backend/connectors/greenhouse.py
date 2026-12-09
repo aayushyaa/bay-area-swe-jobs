@@ -50,6 +50,7 @@ def fetch_greenhouse(company: CompanyConfig) -> List[RawJob]:
                 location=location,
                 department=dept,
                 posted_at=posted,
+                posted_at_precision="datetime" if posted else "none",
             )
         )
     return raw_jobs

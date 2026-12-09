@@ -13,7 +13,8 @@ _EXCLUDE_LEVEL_RE = re.compile(
     r"engineering\s+manager|eng\s+manager|manager|director|vp|vice\s+president|"
     r"head\s+of|chief|cto|executive|"
     r"lead\s+(?:[\w+#/-]+\s+){0,2}engineer|software\s+engineering\s+lead|tech(?:nical)?\s+lead|team\s+lead|"
-    r"intern(?:ship)?|co-?op|apprentice|student|campus\s+intern|summer\s+20\d\d|"
+    r"lead(?!\s+(?:gen|generation|scoring|routing|management|capture|conversion|enrichment|qualification|time))(?=\s*$|[\s,)\-/])|"
+    r"intern(?:s|ships?)?|co-?op|apprentice|student|campus\s+intern|summer\s+20\d\d|"
     r"l6|l7|l8|e6|e7|e8|ic5|ic6|ic7|mts\s*5|sde\s*(?:iv|4)|swe\s*(?:v|5)"
     r")\b",
     re.IGNORECASE,
@@ -37,28 +38,29 @@ _EXCLUDE_DOMAIN_RE = re.compile(
     r"ux\s+designer|ui\s+designer|graphic\s+designer|data\s+analyst|business\s+analyst|"
     r"research\s+scientist|applied\s+scientist|marketing|finance|legal|counsel|attorney|"
     r"people\s+partner|human\s+resources|payroll|accounting|operations\s+specialist"
-    r")\b",
+    r")\b|[-–—,/]\s*solutions?\b",
     re.IGNORECASE,
 )
 
 # Positive match for Software Engineer titles (core SWE + standard software-eng specializations)
 _SWE_TITLE_RE = re.compile(
     r"\b("
-    r"software\s+(?:development\s+)?engineer(?:\s+in\s+test)?|"
-    r"software\s+developer|"
+    r"software\s+(?:development\s+)?engineer(?:\s+in\s+test)?\b|"
+    r"software\s+engineering\s+(?:a?mts|smts)\b|"
+    r"software\s+developer\b|"
     r"swe\b|sde\b|"
-    r"(?:back-?end|front-?end|full[\s-]*stack)\s+(?:software\s+)?engineer|"
-    r"(?:ios|android|mobile|web)\s+(?:software\s+)?engineer|"
+    r"(?:back-?end|front-?end|full[\s-]*stack)\s+(?:software\s+)?engineer\b|"
+    r"(?:ios|android|mobile|web)\s+(?:software\s+)?engineer\b|"
     r"(?:distributed\s+systems|systems\s+software|platform\s+software|cloud\s+software|"
     r"infrastructure\s+software|embedded\s+software|firmware\s+software|"
     r"application\s+software|ml\s+software|ai\s+software|security\s+software|"
     r"data\s+software|product\s+software|graphics\s+software|kernel\s+software|"
     r"compiler\s+software|robotics\s+software|autonomy\s+software|"
     r"perception\s+software|simulation\s+software|rendering\s+software)"
-    r"\s+engineer|"
-    r"(?:infrastructure|platform|distributed\s+systems|core\s+systems|compiler|kernel)\s+engineer|"
-    r"(?:machine\s+learning|ml|ai)\s+(?:software\s+)?engineer|"
-    r"site\s+reliability\s+engineer|\bsre\b"
+    r"\s+engineer\b|"
+    r"(?:infrastructure|platform|distributed\s+systems|core\s+systems|compiler|kernel)\s+engineer\b|"
+    r"(?:machine\s+learning|ml|ai)\s+(?:software\s+)?engineer\b|"
+    r"site\s+reliability\s+engineer\b|\bsre\b"
     r")",
     re.IGNORECASE,
 )
@@ -68,17 +70,23 @@ _SENIOR_RE = re.compile(
     r"(?:"
     r"\bsenior\b|\bsr\.?(?:\s|$|,|-|\))|\bsmts\b|"
     r"\bl5\b|\be5\b|\bic4\b|"
+    r"\bsoftware\s+(?:development\s+)?engineer(?:\s+in\s+test)?\s+5\b|"
     r"\bsde\s*(?:iii|3)\b|\bswe\s*(?:iv|4)\b|\bsoftware\s+engineer\s*(?:iv|4)\b"
     r")",
     re.IGNORECASE,
 )
 
 
+def normalize_title(title: str) -> str:
+    """Clean stray leading '#' markers and repeated whitespace from ATS job titles."""
+    return " ".join(title.split()).lstrip("#").strip()
+
+
 def classify_role(title: str) -> Optional[str]:
     """Return 'Senior Software Engineer', 'Software Engineer', or None if out of scope."""
     if not title or not title.strip():
         return None
-    cleaned = title.strip()
+    cleaned = normalize_title(title)
 
     if _EXCLUDE_LEVEL_RE.search(cleaned):
         return None
@@ -87,8 +95,6 @@ def classify_role(title: str) -> Optional[str]:
     if not _SWE_TITLE_RE.search(cleaned):
         return None
 
-    # Exclude "Data Engineer" only? Actually keep core SWE titles super clean; wait:
-    # Check if title matched ONLY "data engineer" without "software" — keep Software/Backend/Frontend/Fullstack/Mobile/Infra/Platform/ML/SRE
     if _SENIOR_RE.search(cleaned):
         return "Senior Software Engineer"
     return "Software Engineer"
@@ -227,11 +233,11 @@ def _match_single_segment(segment: str) -> Optional[str]:
 def match_bay_area(location: str, extra_locations: Optional[Iterable[str]] = None) -> Optional[Tuple[str, str]]:
     """Return (matched_location_display, sub_region) if any location is in the SF Bay Area, else None."""
     candidates = []
-    if location:
+    if location and not location.strip().startswith("{"):
         candidates.append(location)
     if extra_locations:
         for loc in extra_locations:
-            if loc and loc not in candidates:
+            if loc and not loc.strip().startswith("{") and loc not in candidates:
                 candidates.append(loc)
 
     for raw in candidates:

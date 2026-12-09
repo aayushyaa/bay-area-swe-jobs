@@ -44,6 +44,7 @@ def fetch_lever(company: CompanyConfig) -> List[RawJob]:
         if workplace:
             workplace = workplace.capitalize()
 
+        posted = _epoch_ms_to_iso(item.get("createdAt"))
         raw_jobs.append(
             RawJob(
                 external_id=job_id,
@@ -51,7 +52,8 @@ def fetch_lever(company: CompanyConfig) -> List[RawJob]:
                 url=job_url,
                 location=primary_loc,
                 department=department,
-                posted_at=_epoch_ms_to_iso(item.get("createdAt")),
+                posted_at=posted,
+                posted_at_precision="datetime" if posted else "none",
                 workplace_type=workplace,
                 all_locations=all_locs,
             )

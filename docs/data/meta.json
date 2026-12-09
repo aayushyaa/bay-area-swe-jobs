@@ -1,32 +1,32 @@
 {
-  "updated_at": "2026-12-09T05:26:15.623021Z",
-  "duration_seconds": 100.1,
-  "total_jobs": 1401,
-  "new_24h": 1401,
-  "new_7d": 1401,
-  "swe_count": 783,
-  "senior_swe_count": 618,
+  "updated_at": "2026-12-09T05:38:31.126756Z",
+  "duration_seconds": 106.3,
+  "total_jobs": 1368,
+  "new_24h": 23,
+  "new_7d": 80,
+  "swe_count": 758,
+  "senior_swe_count": 610,
   "companies_monitored": 186,
-  "companies_hiring": 109,
-  "sources_ok": 182,
-  "sources_failed": 4,
-  "carried_forward": 66,
+  "companies_hiring": 110,
+  "sources_ok": 184,
+  "sources_failed": 2,
+  "carried_forward": 4,
   "by_region": {
-    "San Francisco": 596,
-    "South Bay": 494,
+    "San Francisco": 589,
+    "South Bay": 468,
     "Peninsula": 281,
     "Bay Area": 20,
     "East Bay": 10
   },
   "by_category": {
     "AI / ML": 358,
-    "Big Tech": 245,
-    "Consumer": 158,
+    "Big Tech": 242,
+    "Consumer": 157,
     "Robotics & Autonomous": 155,
     "Fintech": 132,
-    "AI & Semiconductors": 92,
     "Data & AI": 82,
-    "Enterprise SaaS": 76,
+    "Enterprise SaaS": 70,
+    "AI & Semiconductors": 69,
     "Security": 41,
     "Cloud & Infra": 39,
     "Developer Tools": 16,
@@ -94,7 +94,7 @@
       "careers_url": "https://www.alchemy.com/careers",
       "ok": true,
       "raw_count": 14,
-      "matched_count": 2
+      "matched_count": 1
     },
     {
       "name": "Algolia",
@@ -191,10 +191,9 @@
       "category": "Enterprise SaaS",
       "ats": "workday",
       "careers_url": "https://www.autodesk.com/careers",
-      "ok": false,
+      "ok": true,
       "raw_count": 0,
-      "matched_count": 0,
-      "error": "HTTPError: HTTP Error 429: HTTP Error 429"
+      "matched_count": 0
     },
     {
       "name": "Baseten",
@@ -273,9 +272,10 @@
       "category": "AI & Semiconductors",
       "ats": "workday",
       "careers_url": "https://www.broadcom.com/company/careers",
-      "ok": true,
+      "ok": false,
       "raw_count": 0,
-      "matched_count": 0
+      "matched_count": 0,
+      "error": "HTTPError: HTTP Error 429: HTTP Error 429"
     },
     {
       "name": "Buildkite",
@@ -291,10 +291,9 @@
       "category": "AI & Semiconductors",
       "ats": "workday",
       "careers_url": "https://www.cadence.com/en_US/home/company/careers.html",
-      "ok": false,
-      "raw_count": 0,
-      "matched_count": 0,
-      "error": "HTTPError: HTTP Error 429: HTTP Error 429"
+      "ok": true,
+      "raw_count": 67,
+      "matched_count": 2
     },
     {
       "name": "Carta",
@@ -419,7 +418,7 @@
       "ats": "ashby",
       "careers_url": "https://cohere.com/careers",
       "ok": true,
-      "raw_count": 108,
+      "raw_count": 109,
       "matched_count": 2
     },
     {
@@ -528,7 +527,7 @@
       "careers_url": "https://careers.doordash.com",
       "ok": true,
       "raw_count": 402,
-      "matched_count": 33
+      "matched_count": 32
     },
     {
       "name": "Drata",
@@ -608,7 +607,7 @@
       "ats": "greenhouse",
       "careers_url": "https://www.figma.com/careers/",
       "ok": true,
-      "raw_count": 142,
+      "raw_count": 143,
       "matched_count": 10
     },
     {
@@ -834,7 +833,7 @@
       "ats": "workday",
       "careers_url": "https://www.marvell.com/company/careers.html",
       "ok": true,
-      "raw_count": 20,
+      "raw_count": 80,
       "matched_count": 0
     },
     {
@@ -880,7 +879,7 @@
       "careers_url": "https://careers.microsoft.com",
       "ok": true,
       "raw_count": 116,
-      "matched_count": 30
+      "matched_count": 29
     },
     {
       "name": "Miro",
@@ -961,7 +960,7 @@
       "careers_url": "https://jobs.netflix.com",
       "ok": true,
       "raw_count": 95,
-      "matched_count": 35
+      "matched_count": 33
     },
     {
       "name": "Netlify",
@@ -997,7 +996,7 @@
       "careers_url": "https://www.notion.so/careers",
       "ok": true,
       "raw_count": 172,
-      "matched_count": 16
+      "matched_count": 15
     },
     {
       "name": "Nuro",
@@ -1013,10 +1012,9 @@
       "category": "AI & Semiconductors",
       "ats": "workday",
       "careers_url": "https://www.nvidia.com/en-us/about-nvidia/careers/",
-      "ok": false,
-      "raw_count": 0,
-      "matched_count": 62,
-      "error": "HTTPError: HTTP Error 429: HTTP Error 429"
+      "ok": true,
+      "raw_count": 60,
+      "matched_count": 37
     },
     {
       "name": "Okta",
@@ -1195,7 +1193,7 @@
       "ats": "greenhouse",
       "careers_url": "https://www.purestorage.com/company/careers.html",
       "ok": true,
-      "raw_count": 449,
+      "raw_count": 450,
       "matched_count": 12
     },
     {
@@ -1294,8 +1292,8 @@
       "ats": "greenhouse",
       "careers_url": "https://careers.robinhood.com",
       "ok": true,
-      "raw_count": 179,
-      "matched_count": 23
+      "raw_count": 180,
+      "matched_count": 24
     },
     {
       "name": "Roblox",
@@ -1339,8 +1337,8 @@
       "ats": "workday",
       "careers_url": "https://careers.salesforce.com",
       "ok": true,
-      "raw_count": 114,
-      "matched_count": 10
+      "raw_count": 80,
+      "matched_count": 5
     },
     {
       "name": "Samsara",
@@ -1438,7 +1436,7 @@
       "ats": "lever",
       "careers_url": "https://www.lifeatspotify.com/jobs",
       "ok": true,
-      "raw_count": 104,
+      "raw_count": 26,
       "matched_count": 0
     },
     {
@@ -1645,7 +1643,7 @@
       "ats": "smartrecruiters",
       "careers_url": "https://jobs.westerndigital.com",
       "ok": true,
-      "raw_count": 266,
+      "raw_count": 267,
       "matched_count": 1
     },
     {

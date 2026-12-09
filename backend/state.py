@@ -5,8 +5,9 @@ from __future__ import annotations
 import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 
+from backend.filters import classify_role, match_bay_area, normalize_title
 from backend.models import Job
 
 
@@ -43,15 +44,20 @@ def load_history(history_path: Path) -> List[Dict[str, Any]]:
 
 def merge_and_tag_jobs(
     fresh_jobs: List[Job],
-    failed_companies: set[str],
+    failed_companies: Set[str],
     previous_by_id: Dict[str, Dict[str, Any]],
     now: datetime,
 ) -> Tuple[List[Job], int]:
     """Merge fresh jobs with prior first_seen_at timestamps and preserve jobs for transiently failed companies."""
     cutoff_24h = now - timedelta(hours=24)
+    cutoff_date_24h = now - timedelta(hours=36)
     cutoff_7d = now - timedelta(days=7)
     now_iso = now.isoformat().replace("+00:00", "Z")
-    has_prior_snapshot = bool(previous_by_id)
+    previous_companies = {
+        str(item["company"])
+        for item in previous_by_id.values()
+        if isinstance(item, dict) and item.get("company")
+    }
 
     merged: Dict[str, Job] = {}
 
@@ -63,12 +69,20 @@ def merge_and_tag_jobs(
             job.first_seen_at = now_iso
         job.last_seen_at = now_iso
 
-        _apply_freshness_flags(job, cutoff_24h, cutoff_7d, has_prior_snapshot)
+        company_was_tracked = job.company in previous_companies
+        _apply_freshness_flags(
+            job,
+            cutoff_24h=cutoff_24h,
+            cutoff_date_24h=cutoff_date_24h,
+            cutoff_7d=cutoff_7d,
+            company_was_tracked=company_was_tracked,
+            prev=prev,
+        )
         merged[job.id] = job
 
-    # If a company had a transient API error, carry forward its previously seen jobs for up to 48 hours
+    # If a company had a transient API error, carry forward its previously seen jobs for up to 72 hours
     carried_forward = 0
-    stale_cutoff = now - timedelta(hours=48)
+    stale_cutoff = now - timedelta(hours=72)
     for prev_id, prev in previous_by_id.items():
         if prev_id in merged:
             continue
@@ -78,23 +92,38 @@ def merge_and_tag_jobs(
         if last_seen and last_seen < stale_cutoff:
             continue
         try:
+            clean_title = normalize_title(prev["title"])
+            role_level = classify_role(clean_title)
+            loc_match = match_bay_area(prev["location"])
+            if not role_level or not loc_match:
+                continue
+            posted_at = prev.get("posted_at")
+            precision = prev.get("posted_at_precision") or _infer_precision(posted_at)
             job = Job(
                 id=prev["id"],
                 company=prev["company"],
                 category=prev.get("category", "Tech"),
                 ats=prev.get("ats", ""),
-                title=prev["title"],
-                level=prev["level"],
-                location=prev["location"],
-                region=prev.get("region", "Bay Area"),
+                title=clean_title,
+                level=role_level,
+                location=loc_match[0],
+                region=loc_match[1],
                 department=prev.get("department", ""),
                 workplace_type=prev.get("workplace_type", ""),
                 url=prev["url"],
-                posted_at=prev.get("posted_at"),
+                posted_at=posted_at,
+                posted_at_precision=precision,
                 first_seen_at=prev.get("first_seen_at", now_iso),
                 last_seen_at=prev.get("last_seen_at", now_iso),
             )
-            _apply_freshness_flags(job, cutoff_24h, cutoff_7d, has_prior_snapshot)
+            _apply_freshness_flags(
+                job,
+                cutoff_24h=cutoff_24h,
+                cutoff_date_24h=cutoff_date_24h,
+                cutoff_7d=cutoff_7d,
+                company_was_tracked=True,
+                prev=prev,
+            )
             merged[job.id] = job
             carried_forward += 1
         except KeyError:
@@ -102,7 +131,7 @@ def merge_and_tag_jobs(
 
     # Sort: freshly posted/discovered 24h jobs first, then by known posted_at desc, then undated jobs
     def sort_key(j: Job) -> Tuple[int, int, float, str, str]:
-        ts = _effective_timestamp(j, has_prior_snapshot)
+        ts = _effective_timestamp(j)
         has_date = 0 if (j.posted_at or j.is_new_24h) else 1
         return (0 if j.is_new_24h else 1, has_date, -(ts.timestamp() if ts else 0.0), j.company.lower(), j.title.lower())
 
@@ -110,37 +139,57 @@ def merge_and_tag_jobs(
     return ordered, carried_forward
 
 
-def _effective_timestamp(job: Job, has_prior_snapshot: bool) -> Optional[datetime]:
+def _infer_precision(posted_at: Optional[str]) -> str:
+    if not posted_at:
+        return "none"
+    return "date" if posted_at.endswith("T00:00:00Z") else "datetime"
+
+
+def _effective_timestamp(job: Job) -> Optional[datetime]:
     posted = parse_utc(job.posted_at)
-    first_seen = parse_utc(job.first_seen_at)
     if posted:
         return posted
-    if has_prior_snapshot or job.is_new_24h:
-        return first_seen
+    if job.is_new_24h:
+        return parse_utc(job.first_seen_at)
     return None
 
 
 def _apply_freshness_flags(
     job: Job,
+    *,
     cutoff_24h: datetime,
+    cutoff_date_24h: datetime,
     cutoff_7d: datetime,
-    has_prior_snapshot: bool,
+    company_was_tracked: bool,
+    prev: Optional[Dict[str, Any]],
 ) -> None:
     posted = parse_utc(job.posted_at)
     first_seen = parse_utc(job.first_seen_at)
 
-    # On the very first bootstrap run, rely on ATS posted_at so we don't mark 2,000 old jobs as "New 24h".
-    # On subsequent daily runs, a job is "New 24h" if either we discovered it in the last 24h OR ATS posted_at is within 24h.
-    if has_prior_snapshot:
-        job.is_new_24h = bool(
-            (first_seen and first_seen >= cutoff_24h) or (posted and posted >= cutoff_24h)
-        )
-        job.is_new_7d = bool(
-            (first_seen and first_seen >= cutoff_7d) or (posted and posted >= cutoff_7d)
-        )
+    # When the ATS API provides posted_at, trust it as the authoritative posting time.
+    # This prevents re-runs or newly added companies from falsely flagging old jobs as "New 24h".
+    if posted:
+        threshold_24h = cutoff_date_24h if job.posted_at_precision == "date" else cutoff_24h
+        job.is_new_24h = posted >= threshold_24h
+        job.is_new_7d = posted >= cutoff_7d
+        return
+
+    # Workday leaves posted_at unset specifically for "Posted 30+ Days Ago" — never new
+    if job.ats == "workday":
+        job.is_new_24h = False
+        job.is_new_7d = False
+        return
+
+    # For other undated ATS roles:
+    # Only flag as new if the company was already monitored before this run and the job newly appeared.
+    if prev is None:
+        job.is_new_24h = company_was_tracked
+        job.is_new_7d = company_was_tracked
     else:
-        job.is_new_24h = bool(posted and posted >= cutoff_24h)
-        job.is_new_7d = bool(posted and posted >= cutoff_7d)
+        was_new_24h = bool(prev.get("is_new_24h"))
+        was_new_7d = bool(prev.get("is_new_7d"))
+        job.is_new_24h = bool(was_new_24h and first_seen and first_seen >= cutoff_24h)
+        job.is_new_7d = bool((was_new_7d or was_new_24h) and first_seen and first_seen >= cutoff_7d)
 
 
 def update_history(

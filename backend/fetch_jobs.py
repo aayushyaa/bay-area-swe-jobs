@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 from backend.connectors import fetch_company
-from backend.filters import classify_role, match_bay_area
+from backend.filters import classify_role, match_bay_area, normalize_title
 from backend.models import CompanyConfig, CompanyFetchResult, Job
 from backend.state import load_history, load_previous_jobs, merge_and_tag_jobs, update_history
 
@@ -69,7 +69,7 @@ def filter_company_jobs(
                 company=company.name,
                 category=company.category,
                 ats=company.ats,
-                title=raw.title,
+                title=normalize_title(raw.title),
                 level=level,
                 location=matched_loc,
                 region=region,
@@ -77,6 +77,7 @@ def filter_company_jobs(
                 workplace_type=raw.workplace_type,
                 url=raw.url,
                 posted_at=raw.posted_at,
+                posted_at_precision=raw.posted_at_precision,
                 first_seen_at=now_iso,
                 last_seen_at=now_iso,
             )

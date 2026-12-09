@@ -585,6 +585,8 @@ a:hover {
   display: block;
   color: var(--text);
   font-size: 0.84rem;
+  max-width: 240px;
+  word-break: break-word;
 }
 
 .date-cell {
@@ -593,9 +595,36 @@ a:hover {
   font-size: 0.82rem;
 }
 
+.date-rel {
+  display: block;
+  font-weight: 500;
+}
+
 .date-fresh {
   color: var(--green);
   font-weight: 600;
+}
+
+.pill-posted-ts {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pill-posted-ts.is-fresh {
+  background: var(--green-bg);
+  border-color: rgba(52, 211, 153, 0.35);
+  color: var(--green);
 }
 
 .actions-cell {

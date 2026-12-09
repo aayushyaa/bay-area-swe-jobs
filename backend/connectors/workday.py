@@ -71,13 +71,15 @@ def _parse_postings(
         primary_loc = all_locs[0] if all_locs else loc_text
         workplace = "Remote" if "remote" in f"{loc_text} {path_loc}".lower() else ""
 
+        posted_at = _parse_posted_on(str(item.get("postedOn") or ""), now)
         results.append(
             RawJob(
                 external_id=job_id,
                 title=title,
                 url=f"{base_url}{ext_path}",
                 location=primary_loc,
-                posted_at=_parse_posted_on(str(item.get("postedOn") or ""), now),
+                posted_at=posted_at,
+                posted_at_precision="date" if posted_at else "none",
                 workplace_type=workplace,
                 all_locations=all_locs,
             )
@@ -114,7 +116,7 @@ def _query_workday(
                 payload=payload,
                 timeout=20.0,
                 retries=2,
-                min_host_interval=1.0,
+                min_host_interval=2.0,
                 throttle_key="myworkdayjobs.com",
             )
         except urllib.error.HTTPError as exc:
@@ -147,13 +149,12 @@ def fetch_workday(company: CompanyConfig) -> List[RawJob]:
     seen_ids: Set[str] = set()
     queries = company.extra.get("queries") or [
         "Software Engineer California",
-        "Software Engineer San Francisco",
     ]
 
     all_jobs: List[RawJob] = []
     for q in queries:
         try:
-            all_jobs.extend(_query_workday(endpoint, base_url, q, max_pages=5, seen_ids=seen_ids, now=now))
+            all_jobs.extend(_query_workday(endpoint, base_url, q, max_pages=4, seen_ids=seen_ids, now=now))
         except urllib.error.HTTPError as exc:
             if exc.code == 429 and all_jobs:
                 break

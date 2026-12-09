@@ -2,12 +2,59 @@
 
 from __future__ import annotations
 
+import json
 from datetime import datetime, timezone
-from typing import List, Optional, Set
+from typing import List, Optional, Set, Tuple
 from urllib.parse import urlencode
 
 from backend.http_client import request_json
 from backend.models import CompanyConfig, RawJob
+
+_WORKPLACE_MAP = {
+    "ONSITE": "On-site",
+    "HYBRID": "Hybrid",
+    "REMOTE": "Remote",
+    "VIRTUAL": "Remote",
+}
+
+
+def _parse_amazon_location_entry(entry: object) -> Tuple[str, str]:
+    """Parse an entry from Amazon's `locations` array, which may be a JSON-encoded string."""
+    if isinstance(entry, str):
+        text = entry.strip()
+        if not text:
+            return ("", "")
+        if text.startswith("{"):
+            try:
+                obj = json.loads(text)
+            except json.JSONDecodeError:
+                return ("", "")
+        else:
+            return (text, "")
+    elif isinstance(entry, dict):
+        obj = entry
+    else:
+        return ("", "")
+
+    if not isinstance(obj, dict):
+        return ("", "")
+
+    loc = (
+        obj.get("normalizedLocation")
+        or obj.get("location")
+        or ", ".join(
+            p
+            for p in (
+                str(obj.get("normalizedCityName") or obj.get("city") or "").strip(),
+                str(obj.get("region") or obj.get("normalizedStateName") or "").strip(),
+                str(obj.get("normalizedCountryCode") or obj.get("countryIso2a") or "").strip(),
+            )
+            if p
+        )
+    )
+    wp_raw = str(obj.get("type") or "").strip().upper()
+    workplace = _WORKPLACE_MAP.get(wp_raw, "")
+    return (str(loc or "").strip(), workplace)
 
 
 def _parse_amazon_date(text: Optional[str]) -> Optional[str]:
@@ -56,19 +103,26 @@ def fetch_amazon(company: CompanyConfig) -> List[RawJob]:
             seen.add(job_id)
 
             loc = (item.get("normalized_location") or item.get("location") or "").strip()
-            all_locs = [loc] if loc else []
+            all_locs = [loc] if loc and not loc.startswith("{") else []
+            workplace = ""
             for extra_loc in item.get("locations") or []:
-                if isinstance(extra_loc, str) and extra_loc.strip() and extra_loc.strip() not in all_locs:
-                    all_locs.append(extra_loc.strip())
+                parsed_loc, parsed_wp = _parse_amazon_location_entry(extra_loc)
+                if parsed_loc and parsed_loc not in all_locs:
+                    all_locs.append(parsed_loc)
+                if parsed_wp and not workplace:
+                    workplace = parsed_wp
 
+            posted_at = _parse_amazon_date(item.get("posted_date"))
             raw_jobs.append(
                 RawJob(
                     external_id=job_id,
                     title=title,
                     url=f"https://www.amazon.jobs{job_path}",
-                    location=loc,
+                    location=all_locs[0] if all_locs else loc,
                     department=(item.get("business_category") or item.get("job_category") or "").strip(),
-                    posted_at=_parse_amazon_date(item.get("posted_date")),
+                    posted_at=posted_at,
+                    posted_at_precision="date" if posted_at else "none",
+                    workplace_type=workplace,
                     all_locations=all_locs,
                 )
             )

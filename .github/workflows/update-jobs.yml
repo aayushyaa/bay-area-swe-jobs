@@ -50,6 +50,7 @@ jobs:
             TOTAL=$(python3 -c 'import json; print(json.load(open("docs/data/meta.json"))["total_jobs"])')
             NEW24=$(python3 -c 'import json; print(json.load(open("docs/data/meta.json"))["new_24h"])')
             git commit -m "chore(data): daily sync — ${TOTAL} open roles (${NEW24} new in 24h)"
+            git pull --rebase origin main
             git push
           fi
 

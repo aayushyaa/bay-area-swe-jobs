@@ -5,7 +5,8 @@ from __future__ import annotations
 import unittest
 from datetime import datetime, timedelta, timezone
 
-from backend.connectors.amazon import _parse_amazon_date
+from backend.connectors.amazon import _parse_amazon_date, _parse_amazon_location_entry
+from backend.connectors.eightfold import _epoch_sec_to_iso
 from backend.connectors.workday import _location_from_external_path, _parse_posted_on
 from backend.models import Job
 from backend.state import merge_and_tag_jobs, update_history
@@ -16,7 +17,10 @@ def _make_job(
     company: str = "Stripe",
     title: str = "Software Engineer",
     posted_at: str | None = None,
+    posted_at_precision: str = "none",
 ) -> Job:
+    if posted_at and posted_at_precision == "none":
+        posted_at_precision = "date" if posted_at.endswith("T00:00:00Z") else "datetime"
     return Job(
         id=job_id,
         company=company,
@@ -30,6 +34,7 @@ def _make_job(
         workplace_type="",
         url=f"https://example.com/jobs/{job_id}",
         posted_at=posted_at,
+        posted_at_precision=posted_at_precision,
         first_seen_at="",
         last_seen_at="",
     )
@@ -50,37 +55,59 @@ class StateDiffTests(unittest.TestCase):
         self.assertFalse(by_id["j2"].is_new_24h)
         self.assertFalse(by_id["j3"].is_new_24h)
 
-    def test_subsequent_run_preserves_first_seen_and_tags_newly_discovered(self) -> None:
+    def test_subsequent_run_preserves_first_seen_and_does_not_flag_old_posted_jobs(self) -> None:
         now = datetime(2026, 12, 8, 14, 0, tzinfo=timezone.utc)
-        old_seen = (now - timedelta(days=5)).isoformat().replace("+00:00", "Z")
+        two_hours_ago = (now - timedelta(hours=2)).isoformat().replace("+00:00", "Z")
+        six_months_ago = (now - timedelta(days=180)).isoformat().replace("+00:00", "Z")
         previous = {
-            "existing": {
-                "id": "existing",
+            "old_posted_recent_bootstrap": {
+                "id": "old_posted_recent_bootstrap",
                 "company": "Stripe",
                 "title": "Software Engineer",
                 "level": "Software Engineer",
                 "location": "San Francisco, CA",
-                "url": "https://example.com/existing",
-                "first_seen_at": old_seen,
-                "last_seen_at": (now - timedelta(days=1)).isoformat().replace("+00:00", "Z"),
-            }
+                "url": "https://example.com/old",
+                "posted_at": six_months_ago,
+                "posted_at_precision": "datetime",
+                "first_seen_at": two_hours_ago,
+                "last_seen_at": two_hours_ago,
+                "is_new_24h": False,
+                "is_new_7d": False,
+            },
+            "old_undated": {
+                "id": "old_undated",
+                "company": "Stripe",
+                "title": "Software Engineer II",
+                "level": "Software Engineer",
+                "location": "San Francisco, CA",
+                "url": "https://example.com/undated",
+                "posted_at": None,
+                "first_seen_at": two_hours_ago,
+                "last_seen_at": two_hours_ago,
+                "is_new_24h": False,
+                "is_new_7d": False,
+            },
         }
         fresh = [
-            _make_job("existing", posted_at=None),
-            _make_job("brand_new", posted_at=None),
+            _make_job("old_posted_recent_bootstrap", posted_at=six_months_ago),
+            _make_job("old_undated", posted_at=None),
+            _make_job("brand_new_undated", posted_at=None),
         ]
         merged, _ = merge_and_tag_jobs(fresh, failed_companies=set(), previous_by_id=previous, now=now)
         by_id = {j.id: j for j in merged}
 
-        self.assertEqual(by_id["existing"].first_seen_at, old_seen)
-        self.assertFalse(by_id["existing"].is_new_24h)
-        self.assertTrue(by_id["existing"].is_new_7d)
-        self.assertTrue(by_id["brand_new"].is_new_24h)
+        # Regression test: re-running 2h after bootstrap must NOT mark 6-month-old jobs as new_24h
+        self.assertEqual(by_id["old_posted_recent_bootstrap"].first_seen_at, two_hours_ago)
+        self.assertFalse(by_id["old_posted_recent_bootstrap"].is_new_24h)
+        self.assertFalse(by_id["old_posted_recent_bootstrap"].is_new_7d)
+        self.assertFalse(by_id["old_undated"].is_new_24h)
+        # Genuinely newly discovered undated role on an already-tracked company IS flagged new
+        self.assertTrue(by_id["brand_new_undated"].is_new_24h)
 
     def test_transient_failure_carries_forward_recent_jobs(self) -> None:
         now = datetime(2026, 12, 8, 14, 0, tzinfo=timezone.utc)
         yesterday = (now - timedelta(hours=24)).isoformat().replace("+00:00", "Z")
-        stale = (now - timedelta(hours=72)).isoformat().replace("+00:00", "Z")
+        stale = (now - timedelta(hours=96)).isoformat().replace("+00:00", "Z")
         previous = {
             "recent_fail": {
                 "id": "recent_fail",
@@ -147,6 +174,20 @@ class ConnectorParserTests(unittest.TestCase):
     def test_amazon_date_parser(self) -> None:
         self.assertEqual(_parse_amazon_date("December  4, 2026"), "2026-12-04T00:00:00Z")
         self.assertIsNone(_parse_amazon_date(""))
+
+    def test_amazon_json_location_parser(self) -> None:
+        raw = '{"normalizedStateName":"California","city":"Sunnyvale","type":"ONSITE","normalizedLocation":"Sunnyvale, California, USA"}'
+        loc, wp = _parse_amazon_location_entry(raw)
+        self.assertEqual(loc, "Sunnyvale, California, USA")
+        self.assertEqual(wp, "On-site")
+
+    def test_eightfold_epoch_precision(self) -> None:
+        iso_date, prec_date = _epoch_sec_to_iso(1796774400)  # midnight UTC
+        self.assertEqual(prec_date, "date")
+        self.assertTrue(iso_date and iso_date.endswith("T00:00:00Z"))
+        iso_dt, prec_dt = _epoch_sec_to_iso(1796778005)  # 01:00:05 UTC
+        self.assertEqual(prec_dt, "datetime")
+        self.assertTrue(iso_dt and iso_dt.endswith("T01:00:05Z"))
 
 
 if __name__ == "__main__":

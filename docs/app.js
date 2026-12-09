@@ -86,10 +86,27 @@
       .replace(/'/g, "&#39;");
   }
 
-  function formatRelative(isoStr) {
+  function getPostedPrecision(job) {
+    if (job.posted_at_precision) return job.posted_at_precision;
+    if (!job.posted_at) return "none";
+    return job.posted_at.endsWith("T00:00:00Z") ? "date" : "datetime";
+  }
+
+  function formatRelative(isoStr, precision = "datetime") {
     if (!isoStr) return "—";
     const dt = new Date(isoStr);
     if (Number.isNaN(dt.getTime())) return "—";
+    if (precision === "date") {
+      // Compare calendar dates in UTC to avoid shifting YYYY-MM-DDT00:00:00Z into the prior day in western timezones
+      const now = new Date();
+      const todayUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+      const postedUtc = Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate());
+      const diffDays = Math.round((todayUtc - postedUtc) / 86400000);
+      if (diffDays <= 0) return "Today";
+      if (diffDays === 1) return "1d ago";
+      if (diffDays < 30) return `${diffDays}d ago`;
+      return dt.toLocaleDateString(undefined, { timeZone: "UTC", month: "short", day: "numeric" });
+    }
     const diffMs = Date.now() - dt.getTime();
     const diffMins = Math.floor(diffMs / 60000);
     if (diffMins < 1) return "Just now";
@@ -102,28 +119,78 @@
     return dt.toLocaleDateString(undefined, { month: "short", day: "numeric" });
   }
 
-  function formatFullDate(isoStr) {
+  function formatPostedDateTimeTag(job) {
+    const precision = getPostedPrecision(job);
+    if (job.posted_at) {
+      const dt = new Date(job.posted_at);
+      if (!Number.isNaN(dt.getTime())) {
+        if (precision === "date") {
+          const dateStr = dt.toLocaleDateString(undefined, {
+            timeZone: "UTC",
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+          });
+          return { text: dateStr, icon: "📅" };
+        }
+        const dateStr = dt.toLocaleDateString(undefined, {
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+        });
+        const timeStr = dt.toLocaleTimeString(undefined, {
+          hour: "numeric",
+          minute: "2-digit",
+          timeZoneName: "short",
+        });
+        return { text: `${dateStr} · ${timeStr}`, icon: "🕒" };
+      }
+    }
+    return { text: "30d+ / Active", icon: "📅" };
+  }
+
+  function formatFullDate(isoStr, precision = "datetime") {
     if (!isoStr) return "";
     const dt = new Date(isoStr);
     if (Number.isNaN(dt.getTime())) return "";
+    if (precision === "date") {
+      return (
+        dt.toLocaleDateString(undefined, {
+          timeZone: "UTC",
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+        }) + " (date-only from API)"
+      );
+    }
     return dt.toLocaleString(undefined, {
       year: "numeric",
       month: "short",
       day: "numeric",
       hour: "2-digit",
       minute: "2-digit",
+      timeZoneName: "short",
     });
   }
 
   function initTheme() {
-    const savedTheme = localStorage.getItem(STORAGE_THEME) || "dark";
+    let savedTheme = "dark";
+    try {
+      savedTheme = localStorage.getItem(STORAGE_THEME) || "dark";
+    } catch {
+      // Ignore storage restrictions
+    }
     applyTheme(savedTheme);
   }
 
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     els.themeIcon.textContent = theme === "dark" ? "☀" : "☾";
-    localStorage.setItem(STORAGE_THEME, theme);
+    try {
+      localStorage.setItem(STORAGE_THEME, theme);
+    } catch {
+      // Ignore storage restrictions
+    }
   }
 
   async function loadData() {
@@ -297,11 +364,15 @@
         const isApplied = state.applied.has(job.id);
         const levelClass = job.level === "Senior Software Engineer" ? "pill-senior" : "pill-swe";
         const levelLabel = job.level === "Senior Software Engineer" ? "Senior SWE" : "SWE";
+        const precision = getPostedPrecision(job);
         const displayDate = job.posted_at || (job.is_new_24h ? job.first_seen_at : null);
-        const dateLabel = displayDate ? formatRelative(displayDate) : "30d+ / Active";
+        const relLabel = displayDate
+          ? formatRelative(displayDate, job.posted_at ? precision : "datetime")
+          : "Active";
+        const postedTag = formatPostedDateTimeTag(job);
         const dateTooltip = job.posted_at
-          ? `Posted: ${formatFullDate(job.posted_at)} | First seen: ${formatFullDate(job.first_seen_at)}`
-          : `First discovered by tracker: ${formatFullDate(job.first_seen_at)}`;
+          ? `API Posted: ${formatFullDate(job.posted_at, precision)} | First seen: ${formatFullDate(job.first_seen_at)}`
+          : `No posting timestamp from API | First seen: ${formatFullDate(job.first_seen_at)}`;
 
         return `
           <tr data-job-id="${escapeHtml(job.id)}" class="${isApplied ? "is-applied" : ""}">
@@ -324,8 +395,9 @@
               <span class="pill pill-region">${escapeHtml(job.region)}</span>
               ${job.workplace_type ? `<span class="pill pill-workplace">${escapeHtml(job.workplace_type)}</span>` : ""}
             </td>
-            <td class="date-cell ${job.is_new_24h ? "date-fresh" : ""}" title="${escapeHtml(dateTooltip)}">
-              ${escapeHtml(dateLabel)}
+            <td class="date-cell" title="${escapeHtml(dateTooltip)}">
+              <span class="date-rel ${job.is_new_24h ? "date-fresh" : ""}">${escapeHtml(relLabel)}</span>
+              <span class="pill-posted-ts ${job.is_new_24h ? "is-fresh" : ""}">${postedTag.icon} ${escapeHtml(postedTag.text)}</span>
             </td>
             <td class="actions-cell">
               <div class="actions-wrap">
@@ -413,11 +485,15 @@
         const statusHtml = c.ok
           ? '<span class="status-ok">OK</span>'
           : `<span class="status-warn" title="${escapeHtml(c.error || "Fetch failed")}">Cached</span>`;
+        const nameCell =
+          c.matched_count > 0
+            ? `<button type="button" class="company-btn" data-modal-company="${escapeHtml(c.name)}">${escapeHtml(c.name)}</button>`
+            : c.careers_url
+              ? `<a href="${escapeHtml(c.careers_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(c.name)} ↗</a>`
+              : escapeHtml(c.name);
         return `
           <tr>
-            <td>
-              <button type="button" class="company-btn" data-modal-company="${escapeHtml(c.name)}">${escapeHtml(c.name)}</button>
-            </td>
+            <td>${nameCell}</td>
             <td>${escapeHtml(c.category)}</td>
             <td><code>${escapeHtml(c.ats)}</code></td>
             <td class="num"><strong>${c.matched_count}</strong></td>

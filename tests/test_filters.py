@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import unittest
 
-from backend.filters import classify_role, match_bay_area
+from backend.filters import classify_role, match_bay_area, normalize_title
 
 
 class RoleClassificationTests(unittest.TestCase):
@@ -24,6 +24,9 @@ class RoleClassificationTests(unittest.TestCase):
             "Site Reliability Engineer",
             "Infrastructure Engineer",
             "Software Engineer - New Grad",
+            "Software Engineering MTS",
+            "Software Engineering AMTS (College Grad)",
+            "#Software Engineer",
         ]
         for title in swe_titles:
             with self.subTest(title=title):
@@ -45,6 +48,7 @@ class RoleClassificationTests(unittest.TestCase):
             "Senior Machine Learning Engineer",
             "Senior Site Reliability Engineer",
             "Software Engineering SMTS - Data",
+            "Software Engineer 5, Ads Identity & Audiences",
         ]
         for title in senior_titles:
             with self.subTest(title=title):
@@ -59,6 +63,10 @@ class RoleClassificationTests(unittest.TestCase):
             "Software Engineering PMTS",
             "Software Engineering LMTS",
             "Lead C++ Software Engineer",
+            "Software Engineer, Data Platform Foundations Lead",
+            "NVIDIA 2027 Internships: Software Engineering",
+            "Software Engineer - Solutions",
+            "Software Engineering Coordinator",
             "Engineering Manager, Payments",
             "Senior Engineering Manager",
             "Director of Software Engineering",
@@ -139,10 +147,14 @@ class BayAreaLocationTests(unittest.TestCase):
             "Bengaluru, India",
             "Santa Fe, NM",
             "SFDC Remote",
+            '{"city":"Sunnyvale","normalizedLocation":"Sunnyvale, California, USA"}',
         ]
         for location in non_bay:
             with self.subTest(location=location):
                 self.assertIsNone(match_bay_area(location), f"Unexpected match for {location!r}")
+
+    def test_normalize_title(self) -> None:
+        self.assertEqual(normalize_title("#Software  Engineer  -  Core"), "Software Engineer - Core")
 
     def test_uses_extra_locations_list(self) -> None:
         res = match_bay_area("New York, NY", ["Austin, TX", "San Francisco, CA"])

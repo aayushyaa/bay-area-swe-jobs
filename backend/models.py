@@ -37,6 +37,7 @@ class RawJob:
     location: str
     department: str = ""
     posted_at: Optional[str] = None
+    posted_at_precision: str = "none"  # "datetime" | "date" | "none"
     workplace_type: str = ""
     all_locations: List[str] = field(default_factory=list)
 
@@ -57,6 +58,7 @@ class Job:
     posted_at: Optional[str]
     first_seen_at: str
     last_seen_at: str
+    posted_at_precision: str = "none"  # "datetime" | "date" | "none"
     is_new_24h: bool = False
     is_new_7d: bool = False
 

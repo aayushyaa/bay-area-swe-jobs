@@ -60,6 +60,7 @@ def fetch_ashby(company: CompanyConfig) -> List[RawJob]:
         if not workplace and item.get("isRemote"):
             workplace = "Remote"
 
+        posted = _parse_iso(item.get("publishedAt"))
         raw_jobs.append(
             RawJob(
                 external_id=job_id,
@@ -67,7 +68,8 @@ def fetch_ashby(company: CompanyConfig) -> List[RawJob]:
                 url=job_url,
                 location=primary_loc or postal_str,
                 department=department,
-                posted_at=_parse_iso(item.get("publishedAt")),
+                posted_at=posted,
+                posted_at_precision="datetime" if posted else "none",
                 workplace_type=workplace,
                 all_locations=all_locs,
             )
