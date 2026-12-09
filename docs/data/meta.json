@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-09T05:13:03.304642Z",
-  "duration_seconds": 148.4,
+  "updated_at": "2026-12-09T05:26:15.623021Z",
+  "duration_seconds": 100.1,
   "total_jobs": 1401,
-  "new_24h": 15,
-  "new_7d": 82,
+  "new_24h": 1401,
+  "new_7d": 1401,
   "swe_count": 783,
   "senior_swe_count": 618,
   "companies_monitored": 186,
   "companies_hiring": 109,
-  "sources_ok": 184,
-  "sources_failed": 2,
-  "carried_forward": 0,
+  "sources_ok": 182,
+  "sources_failed": 4,
+  "carried_forward": 66,
   "by_region": {
     "San Francisco": 596,
     "South Bay": 494,
@@ -120,7 +120,7 @@
       "ats": "ashby",
       "careers_url": "https://amplitude.com/careers",
       "ok": true,
-      "raw_count": 52,
+      "raw_count": 51,
       "matched_count": 4
     },
     {
@@ -129,7 +129,7 @@
       "ats": "greenhouse",
       "careers_url": "https://www.anduril.com/careers/",
       "ok": true,
-      "raw_count": 2628,
+      "raw_count": 2627,
       "matched_count": 0
     },
     {
@@ -733,9 +733,10 @@
       "category": "AI & Semiconductors",
       "ats": "workday",
       "careers_url": "https://jobs.intel.com",
-      "ok": true,
-      "raw_count": 80,
-      "matched_count": 4
+      "ok": false,
+      "raw_count": 0,
+      "matched_count": 4,
+      "error": "HTTPError: HTTP Error 429: HTTP Error 429"
     },
     {
       "name": "Intercom",
@@ -833,7 +834,7 @@
       "ats": "workday",
       "careers_url": "https://www.marvell.com/company/careers.html",
       "ok": true,
-      "raw_count": 60,
+      "raw_count": 20,
       "matched_count": 0
     },
     {
@@ -977,7 +978,7 @@
       "ats": "greenhouse",
       "careers_url": "https://newrelic.com/about/culture",
       "ok": true,
-      "raw_count": 42,
+      "raw_count": 41,
       "matched_count": 0
     },
     {
@@ -1012,9 +1013,10 @@
       "category": "AI & Semiconductors",
       "ats": "workday",
       "careers_url": "https://www.nvidia.com/en-us/about-nvidia/careers/",
-      "ok": true,
-      "raw_count": 101,
-      "matched_count": 62
+      "ok": false,
+      "raw_count": 0,
+      "matched_count": 62,
+      "error": "HTTPError: HTTP Error 429: HTTP Error 429"
     },
     {
       "name": "Okta",
@@ -1346,7 +1348,7 @@
       "ats": "greenhouse",
       "careers_url": "https://www.samsara.com/company/careers",
       "ok": true,
-      "raw_count": 307,
+      "raw_count": 308,
       "matched_count": 1
     },
     {
@@ -1706,7 +1708,7 @@
       "ats": "greenhouse",
       "careers_url": "https://www.zscaler.com/careers",
       "ok": true,
-      "raw_count": 360,
+      "raw_count": 361,
       "matched_count": 2
     }
   ]
