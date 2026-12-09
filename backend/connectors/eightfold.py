@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from typing import List, Optional, Set, Tuple
 from urllib.parse import urlencode
 
+from backend.compensation import extract_compensation_from_text
 from backend.http_client import request_json
 from backend.models import CompanyConfig, RawJob
 
@@ -59,6 +60,7 @@ def _fetch_apply_v2(host: str, domain: str) -> List[RawJob]:
                 locs.insert(0, primary_loc)
 
             posted_at, precision = _epoch_sec_to_iso(pos.get("t_create") or pos.get("t_update"))
+            comp = extract_compensation_from_text(str(pos.get("job_description") or ""))
             raw_jobs.append(
                 RawJob(
                     external_id=job_id,
@@ -69,6 +71,13 @@ def _fetch_apply_v2(host: str, domain: str) -> List[RawJob]:
                     posted_at=posted_at,
                     posted_at_precision=precision,
                     all_locations=locs,
+                    salary_min=comp.salary_min,
+                    salary_max=comp.salary_max,
+                    equity_min=comp.equity_min,
+                    equity_max=comp.equity_max,
+                    has_equity=comp.has_equity,
+                    has_bonus=comp.has_bonus,
+                    comp_source=comp.comp_source,
                 )
             )
 

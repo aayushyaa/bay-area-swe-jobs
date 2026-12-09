@@ -64,6 +64,67 @@
         <span class="stat-value" id="stat-companies">—</span>
         <span class="stat-sub" id="stat-sources-health">ATS APIs monitored</span>
       </button>
+
+      <button type="button" class="stat-card stat-card-pay" id="stat-pay-card">
+        <span class="stat-label">Median Base Pay</span>
+        <span class="stat-value" id="stat-median-pay">—</span>
+        <span class="stat-sub" id="stat-pay-split">From official postings</span>
+      </button>
+    </section>
+
+    <!-- Hiring Trends Analytics Panel -->
+    <section class="trends-panel" id="trends-panel" aria-label="Hiring trend analytics">
+      <div class="trends-header">
+        <div class="trends-title-group">
+          <h2>Hiring Trends</h2>
+          <span class="trends-scope-badge" id="trends-scope-badge">All Companies</span>
+          <span class="trends-fiscal-note" id="trends-fiscal-note"></span>
+        </div>
+
+        <div class="trends-controls">
+          <div class="segmented-control" role="tablist" aria-label="Trend view">
+            <button type="button" class="seg-btn active" data-chart-mode="quarterly" role="tab" aria-selected="true">
+              Financial Quarters
+            </button>
+            <button type="button" class="seg-btn" data-chart-mode="monthly" role="tab" aria-selected="false">
+              Monthly
+            </button>
+            <button type="button" class="seg-btn" data-chart-mode="yearly" role="tab" aria-selected="false">
+              Yearly
+            </button>
+          </div>
+
+          <button type="button" class="btn btn-ghost btn-sm" id="toggle-trends-btn" aria-expanded="true">
+            Hide chart
+          </button>
+        </div>
+      </div>
+
+      <div class="trends-body" id="trends-body">
+        <!-- Quick Fiscal Calendar Company Pills (visible in Financial Quarters mode) -->
+        <div class="fiscal-pills-bar" id="fiscal-pills-bar">
+          <span class="fiscal-pills-label">Fiscal Calendar:</span>
+          <div class="fiscal-pills" id="fiscal-pills"></div>
+        </div>
+
+        <div class="trends-meta-row">
+          <div class="trends-legend">
+            <span class="legend-item"><span class="legend-dot dot-swe"></span>Software Engineer</span>
+            <span class="legend-item"><span class="legend-dot dot-senior"></span>Senior SWE</span>
+            <span class="legend-item"><span class="legend-line"></span>Trend</span>
+          </div>
+          <div class="trends-insights" id="trends-insights"></div>
+        </div>
+
+        <div class="chart-stage" id="chart-stage">
+          <svg id="trends-svg" class="trends-svg" viewBox="0 0 920 270" role="img" aria-label="Job hiring trend chart"></svg>
+          <div class="chart-tooltip" id="chart-tooltip" hidden></div>
+        </div>
+
+        <div class="trends-footnote" id="trends-footnote">
+          Based on official ATS <code>posted_at</code> dates of currently open roles · Click any bar to filter the table below.
+        </div>
+      </div>
     </section>
 
     <!-- Quick Filter Tabs -->
@@ -121,8 +182,19 @@
           <option value="">All Categories</option>
         </select>
 
+        <select id="salary-filter" aria-label="Filter by base salary or equity">
+          <option value="">Any Pay / Equity</option>
+          <option value="listed">Salary Listed</option>
+          <option value="equity">Offers Equity / RSUs</option>
+          <option value="150000">$150K+ Base</option>
+          <option value="200000">$200K+ Base</option>
+          <option value="250000">$250K+ Base</option>
+          <option value="300000">$300K+ Base</option>
+        </select>
+
         <select id="sort-select" aria-label="Sort jobs">
           <option value="newest">Sort: Newest First</option>
+          <option value="salary">Sort: Highest Base Pay</option>
           <option value="company">Sort: Company (A–Z)</option>
           <option value="title">Sort: Title (A–Z)</option>
         </select>
@@ -134,7 +206,7 @@
     <!-- Results Header -->
     <div class="results-bar">
       <span id="results-summary">Loading jobs…</span>
-      <span class="results-hint" id="active-filter-chips"></span>
+      <div class="active-chips" id="active-filter-chips"></div>
     </div>
 
     <!-- Error / Empty / Jobs Container -->
@@ -147,6 +219,7 @@
             <th class="col-role">Role &amp; Team</th>
             <th class="col-company">Company</th>
             <th class="col-level">Level</th>
+            <th class="col-comp">Base Pay &amp; Equity</th>
             <th class="col-location">Location</th>
             <th class="col-date">Posted (API)</th>
             <th class="col-actions">Actions</th>
@@ -154,7 +227,7 @@
         </thead>
         <tbody id="jobs-tbody">
           <tr>
-            <td colspan="6" class="loading-cell">Loading Bay Area Software Engineering positions…</td>
+            <td colspan="7" class="loading-cell">Loading Bay Area Software Engineering positions…</td>
           </tr>
         </tbody>
       </table>
@@ -214,6 +287,10 @@
     </div>
   </div>
 
+  <!-- Toast notification -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./trends.js" defer></script>
   <script src="./app.js" defer></script>
 </body>
 </html>

@@ -5,6 +5,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import List, Optional
 
+from backend.compensation import extract_lever_compensation
 from backend.http_client import request_json
 from backend.models import CompanyConfig, RawJob
 
@@ -45,6 +46,11 @@ def fetch_lever(company: CompanyConfig) -> List[RawJob]:
             workplace = workplace.capitalize()
 
         posted = _epoch_ms_to_iso(item.get("createdAt"))
+        comp = extract_lever_compensation(
+            item.get("salaryRange"),
+            salary_desc=item.get("salaryDescription") or item.get("salaryDescriptionPlain") or "",
+            description_plain=item.get("descriptionPlain") or item.get("additionalPlain") or "",
+        )
         raw_jobs.append(
             RawJob(
                 external_id=job_id,
@@ -56,6 +62,13 @@ def fetch_lever(company: CompanyConfig) -> List[RawJob]:
                 posted_at_precision="datetime" if posted else "none",
                 workplace_type=workplace,
                 all_locations=all_locs,
+                salary_min=comp.salary_min,
+                salary_max=comp.salary_max,
+                equity_min=comp.equity_min,
+                equity_max=comp.equity_max,
+                has_equity=comp.has_equity,
+                has_bonus=comp.has_bonus,
+                comp_source=comp.comp_source,
             )
         )
     return raw_jobs

@@ -47,10 +47,13 @@ def merge_and_tag_jobs(
     failed_companies: Set[str],
     previous_by_id: Dict[str, Dict[str, Any]],
     now: datetime,
+    company_fy_map: Optional[Dict[str, int]] = None,
 ) -> Tuple[List[Job], int]:
     """Merge fresh jobs with prior first_seen_at timestamps and preserve jobs for transiently failed companies."""
     cutoff_24h = now - timedelta(hours=24)
-    cutoff_date_24h = now - timedelta(hours=36)
+    # Use Pacific calendar date (UTC-8) as the "Today" floor for date-only SF Bay Area postings
+    pt_today = (now - timedelta(hours=8)).replace(hour=0, minute=0, second=0, microsecond=0)
+    cutoff_date_24h = pt_today
     cutoff_7d = now - timedelta(days=7)
     now_iso = now.isoformat().replace("+00:00", "Z")
     previous_companies = {
@@ -99,6 +102,11 @@ def merge_and_tag_jobs(
                 continue
             posted_at = prev.get("posted_at")
             precision = prev.get("posted_at_precision") or _infer_precision(posted_at)
+            fy_start = (
+                company_fy_map.get(prev["company"], prev.get("fiscal_year_start_month", 1))
+                if company_fy_map
+                else prev.get("fiscal_year_start_month", 1)
+            )
             job = Job(
                 id=prev["id"],
                 company=prev["company"],
@@ -113,6 +121,14 @@ def merge_and_tag_jobs(
                 url=prev["url"],
                 posted_at=posted_at,
                 posted_at_precision=precision,
+                fiscal_year_start_month=int(fy_start),
+                salary_min=prev.get("salary_min"),
+                salary_max=prev.get("salary_max"),
+                equity_min=prev.get("equity_min"),
+                equity_max=prev.get("equity_max"),
+                has_equity=bool(prev.get("has_equity", False)),
+                has_bonus=bool(prev.get("has_bonus", False)),
+                comp_source=str(prev.get("comp_source") or "none"),
                 first_seen_at=prev.get("first_seen_at", now_iso),
                 last_seen_at=prev.get("last_seen_at", now_iso),
             )

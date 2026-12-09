@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from typing import List, Optional, Set, Tuple
 from urllib.parse import urlencode
 
+from backend.compensation import extract_compensation_from_text
 from backend.http_client import request_json
 from backend.models import CompanyConfig, RawJob
 
@@ -113,6 +114,11 @@ def fetch_amazon(company: CompanyConfig) -> List[RawJob]:
                     workplace = parsed_wp
 
             posted_at = _parse_amazon_date(item.get("posted_date"))
+            desc_blob = " ".join(
+                str(item.get(k) or "")
+                for k in ("description", "basic_qualifications", "preferred_qualifications", "description_short")
+            )
+            comp = extract_compensation_from_text(desc_blob)
             raw_jobs.append(
                 RawJob(
                     external_id=job_id,
@@ -124,6 +130,13 @@ def fetch_amazon(company: CompanyConfig) -> List[RawJob]:
                     posted_at_precision="date" if posted_at else "none",
                     workplace_type=workplace,
                     all_locations=all_locs,
+                    salary_min=comp.salary_min,
+                    salary_max=comp.salary_max,
+                    equity_min=comp.equity_min,
+                    equity_max=comp.equity_max,
+                    has_equity=comp.has_equity,
+                    has_bonus=comp.has_bonus,
+                    comp_source=comp.comp_source,
                 )
             )
 

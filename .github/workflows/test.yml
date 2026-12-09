@@ -17,5 +17,17 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run unit tests
+      - name: Run Python unit tests
         run: python3 -m unittest discover -s tests -v
+
+      - name: Validate frontend JS syntax & fiscal quarter math
+        run: |
+          node --check docs/trends.js
+          node --check docs/app.js
+          node -e '
+            const assert = require("assert");
+            const T = require("./docs/trends.js");
+            assert.strictEqual(T.computeCompanyFiscalQuarter("2026-12-08T00:00:00Z", 2).fyLabel, "FY27 Q4");
+            assert.strictEqual(T.computeCompanyFiscalQuarter("2026-12-08T00:00:00Z", 7).fyLabel, "FY27 Q2");
+            assert.strictEqual(T.computeCompanyFiscalQuarter("2026-12-08T00:00:00Z", 1).fyLabel, "FY26 Q4");
+          '

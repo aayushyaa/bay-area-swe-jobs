@@ -13,18 +13,23 @@ class CompanyConfig:
     slug: str = ""
     category: str = "Tech"
     careers_url: str = ""
+    fiscal_year_start_month: int = 1  # 1=Jan (Calendar FY), 2=Feb (NVIDIA/Salesforce/Snowflake), 7=Jul (Microsoft), etc.
     extra: Dict[str, Any] = field(default_factory=dict)
 
     @classmethod
     def from_dict(cls, raw: Dict[str, Any]) -> "CompanyConfig":
-        known = {"name", "ats", "slug", "category", "careers_url"}
+        known = {"name", "ats", "slug", "category", "careers_url", "fiscal_year_start_month"}
         extra = {k: v for k, v in raw.items() if k not in known}
+        fy_start = int(raw.get("fiscal_year_start_month", 1))
+        if not 1 <= fy_start <= 12:
+            fy_start = 1
         return cls(
             name=raw["name"],
             ats=raw["ats"].lower().strip(),
             slug=raw.get("slug", ""),
             category=raw.get("category", "Tech"),
             careers_url=raw.get("careers_url", ""),
+            fiscal_year_start_month=fy_start,
             extra=extra,
         )
 
@@ -40,6 +45,13 @@ class RawJob:
     posted_at_precision: str = "none"  # "datetime" | "date" | "none"
     workplace_type: str = ""
     all_locations: List[str] = field(default_factory=list)
+    salary_min: Optional[int] = None
+    salary_max: Optional[int] = None
+    equity_min: Optional[int] = None
+    equity_max: Optional[int] = None
+    has_equity: bool = False
+    has_bonus: bool = False
+    comp_source: str = "none"
 
 
 @dataclass
@@ -59,6 +71,14 @@ class Job:
     first_seen_at: str
     last_seen_at: str
     posted_at_precision: str = "none"  # "datetime" | "date" | "none"
+    fiscal_year_start_month: int = 1
+    salary_min: Optional[int] = None
+    salary_max: Optional[int] = None
+    equity_min: Optional[int] = None
+    equity_max: Optional[int] = None
+    has_equity: bool = False
+    has_bonus: bool = False
+    comp_source: str = "none"
     is_new_24h: bool = False
     is_new_7d: bool = False
 

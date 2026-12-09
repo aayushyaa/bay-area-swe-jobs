@@ -78,6 +78,14 @@ def filter_company_jobs(
                 url=raw.url,
                 posted_at=raw.posted_at,
                 posted_at_precision=raw.posted_at_precision,
+                fiscal_year_start_month=company.fiscal_year_start_month,
+                salary_min=raw.salary_min,
+                salary_max=raw.salary_max,
+                equity_min=raw.equity_min,
+                equity_max=raw.equity_max,
+                has_equity=raw.has_equity,
+                has_bonus=raw.has_bonus,
+                comp_source=raw.comp_source,
                 first_seen_at=now_iso,
                 last_seen_at=now_iso,
             )
@@ -149,6 +157,7 @@ def run(
                     "category": co.category,
                     "ats": co.ats,
                     "careers_url": co.careers_url,
+                    "fiscal_year_start_month": co.fiscal_year_start_month,
                     "ok": False,
                     "raw_count": 0,
                     "matched_count": 0,
@@ -166,6 +175,7 @@ def run(
                 "category": co.category,
                 "ats": co.ats,
                 "careers_url": co.careers_url,
+                "fiscal_year_start_month": co.fiscal_year_start_month,
                 "ok": True,
                 "raw_count": res.raw_count,
                 "matched_count": len(matched),
@@ -177,11 +187,13 @@ def run(
     history_path = out_dir / "history.json"
 
     previous_by_id = load_previous_jobs(jobs_path)
+    company_fy_map = {co.name: co.fiscal_year_start_month for co in companies}
     merged_jobs, carried_forward = merge_and_tag_jobs(
         fresh_jobs,
         failed_companies=failed_companies,
         previous_by_id=previous_by_id,
         now=now,
+        company_fy_map=company_fy_map,
     )
 
     # Update matched_count for carried-forward companies so counts match displayed jobs
@@ -204,9 +216,29 @@ def run(
     # Aggregate breakdown stats for quick dashboard rendering
     by_region: Dict[str, int] = {}
     by_category: Dict[str, int] = {}
+    swe_mids: List[int] = []
+    senior_mids: List[int] = []
+    jobs_with_salary = 0
+    jobs_with_equity = 0
     for j in merged_jobs:
         by_region[j.region] = by_region.get(j.region, 0) + 1
         by_category[j.category] = by_category.get(j.category, 0) + 1
+        if j.has_equity or j.equity_min:
+            jobs_with_equity += 1
+        if j.salary_min and j.salary_max:
+            jobs_with_salary += 1
+            mid = (j.salary_min + j.salary_max) // 2
+            if j.level == "Senior Software Engineer":
+                senior_mids.append(mid)
+            else:
+                swe_mids.append(mid)
+
+    def _median(vals: List[int]) -> Optional[int]:
+        if not vals:
+            return None
+        s = sorted(vals)
+        n = len(s)
+        return s[n // 2] if n % 2 == 1 else (s[n // 2 - 1] + s[n // 2]) // 2
 
     meta = {
         "updated_at": now_iso,
@@ -216,6 +248,10 @@ def run(
         "new_7d": new_7d,
         "swe_count": swe_count,
         "senior_swe_count": senior_count,
+        "jobs_with_salary": jobs_with_salary,
+        "jobs_with_equity": jobs_with_equity,
+        "median_base_swe": _median(swe_mids),
+        "median_base_senior": _median(senior_mids),
         "companies_monitored": len(companies),
         "companies_hiring": companies_hiring,
         "sources_ok": sources_ok,

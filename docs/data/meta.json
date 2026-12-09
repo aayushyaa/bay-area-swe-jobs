@@ -1,20 +1,24 @@
 {
-  "updated_at": "2026-12-09T05:41:13.886825Z",
-  "duration_seconds": 104.5,
-  "total_jobs": 1380,
-  "new_24h": 23,
-  "new_7d": 82,
-  "swe_count": 758,
+  "updated_at": "2026-12-09T05:58:58.411958Z",
+  "duration_seconds": 102.5,
+  "total_jobs": 1382,
+  "new_24h": 24,
+  "new_7d": 83,
+  "swe_count": 760,
   "senior_swe_count": 622,
+  "jobs_with_salary": 976,
+  "jobs_with_equity": 1125,
+  "median_base_swe": 244500,
+  "median_base_senior": 213000,
   "companies_monitored": 186,
   "companies_hiring": 110,
-  "sources_ok": 184,
-  "sources_failed": 2,
+  "sources_ok": 183,
+  "sources_failed": 3,
   "carried_forward": 4,
   "by_region": {
     "San Francisco": 589,
     "South Bay": 480,
-    "Peninsula": 281,
+    "Peninsula": 283,
     "Bay Area": 20,
     "East Bay": 10
   },
@@ -22,9 +26,9 @@
     "AI / ML": 358,
     "Big Tech": 242,
     "Consumer": 157,
-    "Robotics & Autonomous": 155,
+    "Robotics & Autonomous": 156,
     "Fintech": 132,
-    "Data & AI": 82,
+    "Data & AI": 83,
     "AI & Semiconductors": 81,
     "Enterprise SaaS": 70,
     "Security": 41,
@@ -38,6 +42,7 @@
       "category": "AI / ML",
       "ats": "ashby",
       "careers_url": "https://www.abridge.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 33,
       "matched_count": 0
@@ -47,6 +52,7 @@
       "category": "Fintech",
       "ats": "greenhouse",
       "careers_url": "https://careers.adyen.com",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 236,
       "matched_count": 3
@@ -56,6 +62,7 @@
       "category": "Robotics & Autonomous",
       "ats": "lever",
       "careers_url": "https://www.aeva.com/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 47,
       "matched_count": 0
@@ -65,6 +72,7 @@
       "category": "Fintech",
       "ats": "greenhouse",
       "careers_url": "https://www.affirm.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 224,
       "matched_count": 0
@@ -74,6 +82,7 @@
       "category": "Consumer",
       "ats": "greenhouse",
       "careers_url": "https://careers.airbnb.com",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 184,
       "matched_count": 2
@@ -83,6 +92,7 @@
       "category": "Enterprise SaaS",
       "ats": "greenhouse",
       "careers_url": "https://www.airtable.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 9,
       "matched_count": 0
@@ -92,6 +102,7 @@
       "category": "Fintech",
       "ats": "ashby",
       "careers_url": "https://www.alchemy.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 14,
       "matched_count": 1
@@ -101,6 +112,7 @@
       "category": "Developer Tools",
       "ats": "greenhouse",
       "careers_url": "https://www.algolia.com/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 26,
       "matched_count": 0
@@ -110,6 +122,7 @@
       "category": "Big Tech",
       "ats": "amazon",
       "careers_url": "https://www.amazon.jobs",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 286,
       "matched_count": 180
@@ -119,6 +132,7 @@
       "category": "Enterprise SaaS",
       "ats": "ashby",
       "careers_url": "https://amplitude.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 51,
       "matched_count": 4
@@ -128,6 +142,7 @@
       "category": "Robotics & Autonomous",
       "ats": "greenhouse",
       "careers_url": "https://www.anduril.com/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 2627,
       "matched_count": 0
@@ -137,6 +152,7 @@
       "category": "AI / ML",
       "ats": "greenhouse",
       "careers_url": "https://www.anthropic.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 681,
       "matched_count": 21
@@ -146,6 +162,7 @@
       "category": "AI / ML",
       "ats": "ashby",
       "careers_url": "https://www.anyscale.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 24,
       "matched_count": 4
@@ -155,6 +172,7 @@
       "category": "Enterprise SaaS",
       "ats": "greenhouse",
       "careers_url": "https://asana.com/jobs",
+      "fiscal_year_start_month": 2,
       "ok": true,
       "raw_count": 105,
       "matched_count": 1
@@ -164,6 +182,7 @@
       "category": "Enterprise SaaS",
       "ats": "ashby",
       "careers_url": "https://www.ashbyhq.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 73,
       "matched_count": 0
@@ -173,6 +192,7 @@
       "category": "Data & AI",
       "ats": "ashby",
       "careers_url": "https://www.astronomer.io/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 22,
       "matched_count": 1
@@ -182,6 +202,7 @@
       "category": "Enterprise SaaS",
       "ats": "ashby",
       "careers_url": "https://attio.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 26,
       "matched_count": 0
@@ -191,6 +212,7 @@
       "category": "Enterprise SaaS",
       "ats": "workday",
       "careers_url": "https://www.autodesk.com/careers",
+      "fiscal_year_start_month": 2,
       "ok": true,
       "raw_count": 0,
       "matched_count": 0
@@ -200,6 +222,7 @@
       "category": "AI / ML",
       "ats": "ashby",
       "careers_url": "https://www.baseten.co/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 114,
       "matched_count": 30
@@ -209,6 +232,7 @@
       "category": "Bio & Health Tech",
       "ats": "ashby",
       "careers_url": "https://www.benchling.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 59,
       "matched_count": 7
@@ -218,6 +242,7 @@
       "category": "Security",
       "ats": "greenhouse",
       "careers_url": "https://bitwarden.com/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 33,
       "matched_count": 0
@@ -227,6 +252,7 @@
       "category": "Fintech",
       "ats": "greenhouse",
       "careers_url": "https://blend.com/company/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 12,
       "matched_count": 0
@@ -236,6 +262,7 @@
       "category": "Fintech",
       "ats": "greenhouse",
       "careers_url": "https://block.xyz/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 183,
       "matched_count": 11
@@ -245,6 +272,7 @@
       "category": "Robotics & Autonomous",
       "ats": "smartrecruiters",
       "careers_url": "https://www.bosch.us/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 500,
       "matched_count": 0
@@ -254,6 +282,7 @@
       "category": "Enterprise SaaS",
       "ats": "greenhouse",
       "careers_url": "https://www.box.com/careers",
+      "fiscal_year_start_month": 2,
       "ok": true,
       "raw_count": 137,
       "matched_count": 11
@@ -263,6 +292,7 @@
       "category": "Fintech",
       "ats": "greenhouse",
       "careers_url": "https://www.brex.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 264,
       "matched_count": 7
@@ -272,6 +302,7 @@
       "category": "AI & Semiconductors",
       "ats": "workday",
       "careers_url": "https://www.broadcom.com/company/careers",
+      "fiscal_year_start_month": 11,
       "ok": false,
       "raw_count": 0,
       "matched_count": 0,
@@ -282,6 +313,7 @@
       "category": "Developer Tools",
       "ats": "greenhouse",
       "careers_url": "https://buildkite.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 16,
       "matched_count": 0
@@ -291,6 +323,7 @@
       "category": "AI & Semiconductors",
       "ats": "workday",
       "careers_url": "https://www.cadence.com/en_US/home/company/careers.html",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 67,
       "matched_count": 2
@@ -300,6 +333,7 @@
       "category": "Fintech",
       "ats": "greenhouse",
       "careers_url": "https://carta.com/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 75,
       "matched_count": 0
@@ -309,6 +343,7 @@
       "category": "AI & Semiconductors",
       "ats": "ashby",
       "careers_url": "https://www.cerebras.ai/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 109,
       "matched_count": 19
@@ -318,6 +353,7 @@
       "category": "Security",
       "ats": "greenhouse",
       "careers_url": "https://www.chainguard.dev/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 102,
       "matched_count": 0
@@ -327,6 +363,7 @@
       "category": "AI / ML",
       "ats": "ashby",
       "careers_url": "https://character.ai/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 13,
       "matched_count": 6
@@ -336,6 +373,7 @@
       "category": "Enterprise SaaS",
       "ats": "greenhouse",
       "careers_url": "https://checkr.com/company/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 35,
       "matched_count": 4
@@ -345,6 +383,7 @@
       "category": "Fintech",
       "ats": "greenhouse",
       "careers_url": "https://www.chime.com/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 78,
       "matched_count": 17
@@ -354,6 +393,7 @@
       "category": "Fintech",
       "ats": "ashby",
       "careers_url": "https://www.circle.com/en/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 2,
       "matched_count": 0
@@ -363,6 +403,7 @@
       "category": "Developer Tools",
       "ats": "greenhouse",
       "careers_url": "https://circleci.com/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 15,
       "matched_count": 0
@@ -372,6 +413,7 @@
       "category": "Developer Tools",
       "ats": "ashby",
       "careers_url": "https://clerk.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 2,
       "matched_count": 0
@@ -381,6 +423,7 @@
       "category": "Data & AI",
       "ats": "ashby",
       "careers_url": "https://clickhouse.com/company/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 211,
       "matched_count": 22
@@ -390,6 +433,7 @@
       "category": "Cloud & Infra",
       "ats": "greenhouse",
       "careers_url": "https://www.cloudflare.com/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 540,
       "matched_count": 0
@@ -399,6 +443,7 @@
       "category": "Cloud & Infra",
       "ats": "greenhouse",
       "careers_url": "https://www.cockroachlabs.com/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 7,
       "matched_count": 0
@@ -408,6 +453,7 @@
       "category": "AI / ML",
       "ats": "ashby",
       "careers_url": "https://cognition.ai/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 129,
       "matched_count": 3
@@ -417,6 +463,7 @@
       "category": "AI / ML",
       "ats": "ashby",
       "careers_url": "https://cohere.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 109,
       "matched_count": 2
@@ -426,6 +473,7 @@
       "category": "Fintech",
       "ats": "greenhouse",
       "careers_url": "https://www.coinbase.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 255,
       "matched_count": 0
@@ -435,6 +483,7 @@
       "category": "AI / ML",
       "ats": "greenhouse",
       "careers_url": "https://www.coreweave.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 324,
       "matched_count": 28
@@ -444,6 +493,7 @@
       "category": "Consumer",
       "ats": "greenhouse",
       "careers_url": "https://about.coursera.org/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 42,
       "matched_count": 0
@@ -453,6 +503,7 @@
       "category": "AI / ML",
       "ats": "greenhouse",
       "careers_url": "https://cresta.com/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 67,
       "matched_count": 1
@@ -462,6 +513,7 @@
       "category": "Cloud & Infra",
       "ats": "ashby",
       "careers_url": "https://cribl.io/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 73,
       "matched_count": 0
@@ -471,6 +523,7 @@
       "category": "AI / ML",
       "ats": "ashby",
       "careers_url": "https://www.crusoe.ai/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 275,
       "matched_count": 11
@@ -480,6 +533,7 @@
       "category": "Data & AI",
       "ats": "greenhouse",
       "careers_url": "https://www.databricks.com/company/careers",
+      "fiscal_year_start_month": 2,
       "ok": true,
       "raw_count": 819,
       "matched_count": 20
@@ -489,6 +543,7 @@
       "category": "Cloud & Infra",
       "ats": "greenhouse",
       "careers_url": "https://careers.datadoghq.com",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 396,
       "matched_count": 0
@@ -498,6 +553,7 @@
       "category": "AI / ML",
       "ats": "ashby",
       "careers_url": "https://decagon.ai/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 90,
       "matched_count": 7
@@ -507,6 +563,7 @@
       "category": "Consumer",
       "ats": "greenhouse",
       "careers_url": "https://www.descript.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 11,
       "matched_count": 2
@@ -516,6 +573,7 @@
       "category": "Consumer",
       "ats": "greenhouse",
       "careers_url": "https://discord.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 29,
       "matched_count": 3
@@ -525,6 +583,7 @@
       "category": "Consumer",
       "ats": "greenhouse",
       "careers_url": "https://careers.doordash.com",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 402,
       "matched_count": 32
@@ -534,6 +593,7 @@
       "category": "Security",
       "ats": "ashby",
       "careers_url": "https://drata.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 2,
       "matched_count": 0
@@ -543,6 +603,7 @@
       "category": "Consumer",
       "ats": "greenhouse",
       "careers_url": "https://jobs.dropbox.com",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 83,
       "matched_count": 0
@@ -552,6 +613,7 @@
       "category": "Consumer",
       "ats": "greenhouse",
       "careers_url": "https://careers.duolingo.com",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 62,
       "matched_count": 0
@@ -561,6 +623,7 @@
       "category": "Cloud & Infra",
       "ats": "greenhouse",
       "careers_url": "https://www.elastic.co/about/careers/",
+      "fiscal_year_start_month": 5,
       "ok": true,
       "raw_count": 364,
       "matched_count": 0
@@ -570,6 +633,7 @@
       "category": "AI / ML",
       "ats": "ashby",
       "careers_url": "https://elevenlabs.io/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 86,
       "matched_count": 1
@@ -579,6 +643,7 @@
       "category": "Consumer",
       "ats": "greenhouse",
       "careers_url": "https://www.epicgames.com/site/en-US/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 113,
       "matched_count": 0
@@ -588,6 +653,7 @@
       "category": "Consumer",
       "ats": "greenhouse",
       "careers_url": "https://www.faire.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 80,
       "matched_count": 1
@@ -597,6 +663,7 @@
       "category": "Cloud & Infra",
       "ats": "greenhouse",
       "careers_url": "https://www.fastly.com/about/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 51,
       "matched_count": 3
@@ -606,6 +673,7 @@
       "category": "Enterprise SaaS",
       "ats": "greenhouse",
       "careers_url": "https://www.figma.com/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 143,
       "matched_count": 10
@@ -615,6 +683,7 @@
       "category": "Robotics & Autonomous",
       "ats": "greenhouse",
       "careers_url": "https://www.figure.ai/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 100,
       "matched_count": 8
@@ -624,6 +693,7 @@
       "category": "Data & AI",
       "ats": "greenhouse",
       "careers_url": "https://www.fivetran.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 177,
       "matched_count": 4
@@ -633,6 +703,7 @@
       "category": "Enterprise SaaS",
       "ats": "greenhouse",
       "careers_url": "https://www.flexport.com/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 220,
       "matched_count": 1
@@ -642,6 +713,7 @@
       "category": "Developer Tools",
       "ats": "greenhouse",
       "careers_url": "https://about.gitlab.com/jobs/",
+      "fiscal_year_start_month": 2,
       "ok": true,
       "raw_count": 232,
       "matched_count": 0
@@ -651,6 +723,7 @@
       "category": "AI / ML",
       "ats": "greenhouse",
       "careers_url": "https://www.glean.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 115,
       "matched_count": 19
@@ -660,6 +733,7 @@
       "category": "Enterprise SaaS",
       "ats": "ashby",
       "careers_url": "https://www.gorgias.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 11,
       "matched_count": 0
@@ -669,6 +743,7 @@
       "category": "Cloud & Infra",
       "ats": "greenhouse",
       "careers_url": "https://grafana.com/about/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 121,
       "matched_count": 0
@@ -678,6 +753,7 @@
       "category": "Fintech",
       "ats": "greenhouse",
       "careers_url": "https://gusto.com/about/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 81,
       "matched_count": 2
@@ -687,6 +763,7 @@
       "category": "AI / ML",
       "ats": "ashby",
       "careers_url": "https://www.harvey.ai/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 349,
       "matched_count": 1
@@ -696,6 +773,7 @@
       "category": "Data & AI",
       "ats": "ashby",
       "careers_url": "https://hex.tech/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 46,
       "matched_count": 4
@@ -705,6 +783,7 @@
       "category": "Data & AI",
       "ats": "ashby",
       "careers_url": "https://hightouch.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 1,
       "matched_count": 1
@@ -714,6 +793,7 @@
       "category": "Cloud & Infra",
       "ats": "greenhouse",
       "careers_url": "https://www.honeycomb.io/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 17,
       "matched_count": 0
@@ -723,6 +803,7 @@
       "category": "Consumer",
       "ats": "greenhouse",
       "careers_url": "https://instacart.careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 107,
       "matched_count": 0
@@ -732,6 +813,7 @@
       "category": "AI & Semiconductors",
       "ats": "workday",
       "careers_url": "https://jobs.intel.com",
+      "fiscal_year_start_month": 1,
       "ok": false,
       "raw_count": 0,
       "matched_count": 4,
@@ -742,6 +824,7 @@
       "category": "Enterprise SaaS",
       "ats": "greenhouse",
       "careers_url": "https://www.intercom.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 134,
       "matched_count": 0
@@ -751,6 +834,7 @@
       "category": "Fintech",
       "ats": "ashby",
       "careers_url": "https://kalshi.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 41,
       "matched_count": 0
@@ -760,6 +844,7 @@
       "category": "Enterprise SaaS",
       "ats": "greenhouse",
       "careers_url": "https://www.klaviyo.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 126,
       "matched_count": 1
@@ -769,6 +854,7 @@
       "category": "AI / ML",
       "ats": "ashby",
       "careers_url": "https://lambdalabs.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 113,
       "matched_count": 11
@@ -778,6 +864,7 @@
       "category": "AI / ML",
       "ats": "ashby",
       "careers_url": "https://www.langchain.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 104,
       "matched_count": 4
@@ -787,6 +874,7 @@
       "category": "Enterprise SaaS",
       "ats": "greenhouse",
       "careers_url": "https://lattice.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 5,
       "matched_count": 0
@@ -796,6 +884,7 @@
       "category": "Developer Tools",
       "ats": "greenhouse",
       "careers_url": "https://launchdarkly.com/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 35,
       "matched_count": 0
@@ -805,6 +894,7 @@
       "category": "Developer Tools",
       "ats": "ashby",
       "careers_url": "https://linear.app/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 31,
       "matched_count": 0
@@ -814,6 +904,7 @@
       "category": "Robotics & Autonomous",
       "ats": "greenhouse",
       "careers_url": "https://www.lucidmotors.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 536,
       "matched_count": 3
@@ -823,6 +914,7 @@
       "category": "Consumer",
       "ats": "greenhouse",
       "careers_url": "https://www.lyft.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 140,
       "matched_count": 4
@@ -832,15 +924,18 @@
       "category": "AI & Semiconductors",
       "ats": "workday",
       "careers_url": "https://www.marvell.com/company/careers.html",
-      "ok": true,
-      "raw_count": 80,
-      "matched_count": 0
+      "fiscal_year_start_month": 2,
+      "ok": false,
+      "raw_count": 0,
+      "matched_count": 0,
+      "error": "HTTPError: HTTP Error 429: HTTP Error 429"
     },
     {
       "name": "Match Group",
       "category": "Consumer",
       "ats": "lever",
       "careers_url": "https://mtch.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 74,
       "matched_count": 2
@@ -850,6 +945,7 @@
       "category": "AI / ML",
       "ats": "ashby",
       "careers_url": "https://mercor.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 100,
       "matched_count": 11
@@ -859,6 +955,7 @@
       "category": "Fintech",
       "ats": "greenhouse",
       "careers_url": "https://mercury.com/jobs",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 64,
       "matched_count": 9
@@ -868,6 +965,7 @@
       "category": "Enterprise SaaS",
       "ats": "ashby",
       "careers_url": "https://www.merge.dev/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 18,
       "matched_count": 1
@@ -877,6 +975,7 @@
       "category": "Big Tech",
       "ats": "eightfold",
       "careers_url": "https://careers.microsoft.com",
+      "fiscal_year_start_month": 7,
       "ok": true,
       "raw_count": 116,
       "matched_count": 29
@@ -886,6 +985,7 @@
       "category": "Enterprise SaaS",
       "ats": "ashby",
       "careers_url": "https://miro.com/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 12,
       "matched_count": 0
@@ -895,6 +995,7 @@
       "category": "Enterprise SaaS",
       "ats": "greenhouse",
       "careers_url": "https://mixpanel.com/about/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 40,
       "matched_count": 3
@@ -904,6 +1005,7 @@
       "category": "AI / ML",
       "ats": "ashby",
       "careers_url": "https://modal.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 63,
       "matched_count": 0
@@ -913,6 +1015,7 @@
       "category": "Fintech",
       "ats": "ashby",
       "careers_url": "https://www.moderntreasury.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 3,
       "matched_count": 1
@@ -922,6 +1025,7 @@
       "category": "Cloud & Infra",
       "ats": "greenhouse",
       "careers_url": "https://www.mongodb.com/careers",
+      "fiscal_year_start_month": 2,
       "ok": true,
       "raw_count": 435,
       "matched_count": 6
@@ -931,6 +1035,7 @@
       "category": "Data & AI",
       "ats": "ashby",
       "careers_url": "https://motherduck.com/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 7,
       "matched_count": 0
@@ -940,8 +1045,9 @@
       "category": "Enterprise SaaS",
       "ats": "greenhouse",
       "careers_url": "https://gomotive.com/company/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 178,
+      "raw_count": 177,
       "matched_count": 1
     },
     {
@@ -949,6 +1055,7 @@
       "category": "Cloud & Infra",
       "ats": "ashby",
       "careers_url": "https://neon.tech/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 1,
       "matched_count": 0
@@ -958,6 +1065,7 @@
       "category": "Big Tech",
       "ats": "eightfold",
       "careers_url": "https://jobs.netflix.com",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 95,
       "matched_count": 33
@@ -967,6 +1075,7 @@
       "category": "Developer Tools",
       "ats": "greenhouse",
       "careers_url": "https://www.netlify.com/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 5,
       "matched_count": 0
@@ -976,8 +1085,9 @@
       "category": "Cloud & Infra",
       "ats": "greenhouse",
       "careers_url": "https://newrelic.com/about/culture",
+      "fiscal_year_start_month": 4,
       "ok": true,
-      "raw_count": 41,
+      "raw_count": 42,
       "matched_count": 0
     },
     {
@@ -985,6 +1095,7 @@
       "category": "Consumer",
       "ats": "greenhouse",
       "careers_url": "https://about.nextdoor.com/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 26,
       "matched_count": 2
@@ -994,6 +1105,7 @@
       "category": "Enterprise SaaS",
       "ats": "ashby",
       "careers_url": "https://www.notion.so/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 172,
       "matched_count": 15
@@ -1003,6 +1115,7 @@
       "category": "Robotics & Autonomous",
       "ats": "greenhouse",
       "careers_url": "https://www.nuro.ai/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 92,
       "matched_count": 32
@@ -1012,6 +1125,7 @@
       "category": "AI & Semiconductors",
       "ats": "workday",
       "careers_url": "https://www.nvidia.com/en-us/about-nvidia/careers/",
+      "fiscal_year_start_month": 2,
       "ok": true,
       "raw_count": 80,
       "matched_count": 49
@@ -1021,6 +1135,7 @@
       "category": "Security",
       "ats": "greenhouse",
       "careers_url": "https://www.okta.com/company/careers/",
+      "fiscal_year_start_month": 2,
       "ok": true,
       "raw_count": 342,
       "matched_count": 3
@@ -1030,6 +1145,7 @@
       "category": "Data & AI",
       "ats": "ashby",
       "careers_url": "https://omni.co/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 31,
       "matched_count": 3
@@ -1039,6 +1155,7 @@
       "category": "AI / ML",
       "ats": "ashby",
       "careers_url": "https://openai.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 881,
       "matched_count": 148
@@ -1048,6 +1165,7 @@
       "category": "Fintech",
       "ats": "ashby",
       "careers_url": "https://opensea.io/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 2,
       "matched_count": 0
@@ -1057,6 +1175,7 @@
       "category": "Enterprise SaaS",
       "ats": "lever",
       "careers_url": "https://www.outreach.io/company/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 16,
       "matched_count": 0
@@ -1066,6 +1185,7 @@
       "category": "Cloud & Infra",
       "ats": "greenhouse",
       "careers_url": "https://www.pagerduty.com/careers/",
+      "fiscal_year_start_month": 2,
       "ok": true,
       "raw_count": 52,
       "matched_count": 0
@@ -1075,6 +1195,7 @@
       "category": "Enterprise SaaS",
       "ats": "lever",
       "careers_url": "https://www.palantir.com/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 308,
       "matched_count": 6
@@ -1084,6 +1205,7 @@
       "category": "Consumer",
       "ats": "ashby",
       "careers_url": "https://www.patreon.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 16,
       "matched_count": 2
@@ -1093,6 +1215,7 @@
       "category": "Fintech",
       "ats": "eightfold",
       "careers_url": "https://careers.pypl.com",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 64,
       "matched_count": 26
@@ -1102,6 +1225,7 @@
       "category": "AI / ML",
       "ats": "ashby",
       "careers_url": "https://www.perplexity.ai/hub/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 146,
       "matched_count": 0
@@ -1111,6 +1235,7 @@
       "category": "Fintech",
       "ats": "ashby",
       "careers_url": "https://phantom.app/jobs",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 19,
       "matched_count": 0
@@ -1120,6 +1245,7 @@
       "category": "Robotics & Autonomous",
       "ats": "ashby",
       "careers_url": "https://www.physicalintelligence.company/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 44,
       "matched_count": 6
@@ -1129,6 +1255,7 @@
       "category": "AI / ML",
       "ats": "ashby",
       "careers_url": "https://pika.art/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 17,
       "matched_count": 1
@@ -1138,6 +1265,7 @@
       "category": "Data & AI",
       "ats": "ashby",
       "careers_url": "https://www.pinecone.io/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 9,
       "matched_count": 0
@@ -1147,6 +1275,7 @@
       "category": "Consumer",
       "ats": "greenhouse",
       "careers_url": "https://www.pinterestcareers.com",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 137,
       "matched_count": 8
@@ -1156,6 +1285,7 @@
       "category": "Fintech",
       "ats": "ashby",
       "careers_url": "https://plaid.com/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 139,
       "matched_count": 8
@@ -1165,6 +1295,7 @@
       "category": "Cloud & Infra",
       "ats": "greenhouse",
       "careers_url": "https://planetscale.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 5,
       "matched_count": 1
@@ -1174,6 +1305,7 @@
       "category": "Fintech",
       "ats": "ashby",
       "careers_url": "https://polymarket.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 29,
       "matched_count": 0
@@ -1183,6 +1315,7 @@
       "category": "Developer Tools",
       "ats": "ashby",
       "careers_url": "https://posthog.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 11,
       "matched_count": 0
@@ -1192,6 +1325,7 @@
       "category": "Cloud & Infra",
       "ats": "greenhouse",
       "careers_url": "https://www.purestorage.com/company/careers.html",
+      "fiscal_year_start_month": 2,
       "ok": true,
       "raw_count": 450,
       "matched_count": 12
@@ -1201,6 +1335,7 @@
       "category": "AI & Semiconductors",
       "ats": "eightfold",
       "careers_url": "https://careers.qualcomm.com",
+      "fiscal_year_start_month": 10,
       "ok": true,
       "raw_count": 120,
       "matched_count": 3
@@ -1210,6 +1345,7 @@
       "category": "Consumer",
       "ats": "ashby",
       "careers_url": "https://www.quora.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 7,
       "matched_count": 0
@@ -1219,6 +1355,7 @@
       "category": "Fintech",
       "ats": "ashby",
       "careers_url": "https://ramp.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 187,
       "matched_count": 12
@@ -1228,6 +1365,7 @@
       "category": "Consumer",
       "ats": "greenhouse",
       "careers_url": "https://www.redditinc.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 175,
       "matched_count": 2
@@ -1237,6 +1375,7 @@
       "category": "Cloud & Infra",
       "ats": "ashby",
       "careers_url": "https://render.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 40,
       "matched_count": 5
@@ -1246,6 +1385,7 @@
       "category": "Developer Tools",
       "ats": "ashby",
       "careers_url": "https://replit.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 37,
       "matched_count": 3
@@ -1255,6 +1395,7 @@
       "category": "Developer Tools",
       "ats": "ashby",
       "careers_url": "https://resend.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 8,
       "matched_count": 0
@@ -1264,6 +1405,7 @@
       "category": "AI & Semiconductors",
       "ats": "lever",
       "careers_url": "https://www.rigetti.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 12,
       "matched_count": 3
@@ -1273,6 +1415,7 @@
       "category": "Consumer",
       "ats": "greenhouse",
       "careers_url": "https://www.riotgames.com/en/work-with-us",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 192,
       "matched_count": 0
@@ -1282,6 +1425,7 @@
       "category": "Bio & Health Tech",
       "ats": "lever",
       "careers_url": "https://ro.co/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 54,
       "matched_count": 0
@@ -1291,6 +1435,7 @@
       "category": "Fintech",
       "ats": "greenhouse",
       "careers_url": "https://careers.robinhood.com",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 180,
       "matched_count": 24
@@ -1300,6 +1445,7 @@
       "category": "Consumer",
       "ats": "greenhouse",
       "careers_url": "https://careers.roblox.com",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 259,
       "matched_count": 85
@@ -1309,6 +1455,7 @@
       "category": "AI / ML",
       "ats": "ashby",
       "careers_url": "https://rogo.ai/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 107,
       "matched_count": 0
@@ -1318,8 +1465,9 @@
       "category": "Cloud & Infra",
       "ats": "greenhouse",
       "careers_url": "https://www.rubrik.com/company/careers",
+      "fiscal_year_start_month": 2,
       "ok": true,
-      "raw_count": 231,
+      "raw_count": 232,
       "matched_count": 8
     },
     {
@@ -1327,6 +1475,7 @@
       "category": "AI / ML",
       "ats": "ashby",
       "careers_url": "https://runwayml.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 3,
       "matched_count": 0
@@ -1336,6 +1485,7 @@
       "category": "Enterprise SaaS",
       "ats": "workday",
       "careers_url": "https://careers.salesforce.com",
+      "fiscal_year_start_month": 2,
       "ok": true,
       "raw_count": 80,
       "matched_count": 5
@@ -1345,6 +1495,7 @@
       "category": "Enterprise SaaS",
       "ats": "greenhouse",
       "careers_url": "https://www.samsara.com/company/careers",
+      "fiscal_year_start_month": 2,
       "ok": true,
       "raw_count": 308,
       "matched_count": 1
@@ -1354,6 +1505,7 @@
       "category": "Fintech",
       "ats": "ashby",
       "careers_url": "https://www.sardine.ai/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 33,
       "matched_count": 0
@@ -1363,6 +1515,7 @@
       "category": "AI / ML",
       "ats": "greenhouse",
       "careers_url": "https://scale.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 160,
       "matched_count": 11
@@ -1372,6 +1525,7 @@
       "category": "Developer Tools",
       "ats": "ashby",
       "careers_url": "https://sentry.io/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 39,
       "matched_count": 6
@@ -1381,6 +1535,7 @@
       "category": "AI / ML",
       "ats": "ashby",
       "careers_url": "https://sierra.ai/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 200,
       "matched_count": 28
@@ -1390,15 +1545,17 @@
       "category": "Robotics & Autonomous",
       "ats": "ashby",
       "careers_url": "https://www.skydio.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 186,
-      "matched_count": 14
+      "raw_count": 187,
+      "matched_count": 15
     },
     {
       "name": "Snorkel AI",
       "category": "AI / ML",
       "ats": "greenhouse",
       "careers_url": "https://snorkel.ai/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 38,
       "matched_count": 1
@@ -1408,15 +1565,17 @@
       "category": "Data & AI",
       "ats": "ashby",
       "careers_url": "https://careers.snowflake.com",
+      "fiscal_year_start_month": 2,
       "ok": true,
       "raw_count": 418,
-      "matched_count": 27
+      "matched_count": 28
     },
     {
       "name": "Snyk",
       "category": "Security",
       "ats": "ashby",
       "careers_url": "https://snyk.io/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 34,
       "matched_count": 0
@@ -1426,6 +1585,7 @@
       "category": "Fintech",
       "ats": "greenhouse",
       "careers_url": "https://www.sofi.com/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 60,
       "matched_count": 1
@@ -1435,6 +1595,7 @@
       "category": "Consumer",
       "ats": "lever",
       "careers_url": "https://www.lifeatspotify.com/jobs",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 0,
       "matched_count": 0
@@ -1444,6 +1605,7 @@
       "category": "Consumer",
       "ats": "ashby",
       "careers_url": "https://www.strava.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 27,
       "matched_count": 1
@@ -1453,6 +1615,7 @@
       "category": "Fintech",
       "ats": "greenhouse",
       "careers_url": "https://stripe.com/jobs",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 738,
       "matched_count": 7
@@ -1462,6 +1625,7 @@
       "category": "Consumer",
       "ats": "ashby",
       "careers_url": "https://substack.com/jobs",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 21,
       "matched_count": 5
@@ -1471,6 +1635,7 @@
       "category": "Cloud & Infra",
       "ats": "greenhouse",
       "careers_url": "https://www.sumologic.com/company/careers/",
+      "fiscal_year_start_month": 2,
       "ok": true,
       "raw_count": 26,
       "matched_count": 0
@@ -1480,6 +1645,7 @@
       "category": "Developer Tools",
       "ats": "ashby",
       "careers_url": "https://supabase.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 79,
       "matched_count": 0
@@ -1489,6 +1655,7 @@
       "category": "Cloud & Infra",
       "ats": "greenhouse",
       "careers_url": "https://tailscale.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 89,
       "matched_count": 0
@@ -1498,6 +1665,7 @@
       "category": "Cloud & Infra",
       "ats": "ashby",
       "careers_url": "https://temporal.io/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 98,
       "matched_count": 4
@@ -1507,6 +1675,7 @@
       "category": "Fintech",
       "ats": "greenhouse",
       "careers_url": "https://careers.toasttab.com",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 274,
       "matched_count": 0
@@ -1516,6 +1685,7 @@
       "category": "AI / ML",
       "ats": "greenhouse",
       "careers_url": "https://www.together.ai/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 86,
       "matched_count": 6
@@ -1525,8 +1695,9 @@
       "category": "Cloud & Infra",
       "ats": "greenhouse",
       "careers_url": "https://www.twilio.com/en-us/company/jobs",
+      "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 99,
+      "raw_count": 100,
       "matched_count": 0
     },
     {
@@ -1534,6 +1705,7 @@
       "category": "Consumer",
       "ats": "greenhouse",
       "careers_url": "https://www.twitch.tv/jobs/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 50,
       "matched_count": 6
@@ -1543,6 +1715,7 @@
       "category": "Fintech",
       "ats": "ashby",
       "careers_url": "https://boards.ashbyhq.com/uniswap",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 7,
       "matched_count": 0
@@ -1552,6 +1725,7 @@
       "category": "Fintech",
       "ats": "greenhouse",
       "careers_url": "https://www.upgrade.com/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 25,
       "matched_count": 0
@@ -1561,6 +1735,7 @@
       "category": "Consumer",
       "ats": "greenhouse",
       "careers_url": "https://www.upwork.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 4,
       "matched_count": 0
@@ -1570,6 +1745,7 @@
       "category": "Security",
       "ats": "ashby",
       "careers_url": "https://www.vanta.com/company/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 47,
       "matched_count": 0
@@ -1579,6 +1755,7 @@
       "category": "Developer Tools",
       "ats": "greenhouse",
       "careers_url": "https://vercel.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 81,
       "matched_count": 7
@@ -1588,6 +1765,7 @@
       "category": "Security",
       "ats": "greenhouse",
       "careers_url": "https://www.verkada.com/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 345,
       "matched_count": 36
@@ -1597,6 +1775,7 @@
       "category": "Enterprise SaaS",
       "ats": "ashby",
       "careers_url": "https://watershed.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 44,
       "matched_count": 1
@@ -1606,6 +1785,7 @@
       "category": "Robotics & Autonomous",
       "ats": "greenhouse",
       "careers_url": "https://waymo.com/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 332,
       "matched_count": 39
@@ -1615,6 +1795,7 @@
       "category": "Robotics & Autonomous",
       "ats": "ashby",
       "careers_url": "https://wayve.ai/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 144,
       "matched_count": 14
@@ -1624,6 +1805,7 @@
       "category": "Fintech",
       "ats": "lever",
       "careers_url": "https://www.wealthfront.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 16,
       "matched_count": 3
@@ -1633,6 +1815,7 @@
       "category": "Enterprise SaaS",
       "ats": "ashby",
       "careers_url": "https://webflow.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 31,
       "matched_count": 0
@@ -1642,6 +1825,7 @@
       "category": "AI & Semiconductors",
       "ats": "smartrecruiters",
       "careers_url": "https://jobs.westerndigital.com",
+      "fiscal_year_start_month": 7,
       "ok": true,
       "raw_count": 268,
       "matched_count": 1
@@ -1651,6 +1835,7 @@
       "category": "Robotics & Autonomous",
       "ats": "greenhouse",
       "careers_url": "https://wing.com/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 40,
       "matched_count": 2
@@ -1660,6 +1845,7 @@
       "category": "Fintech",
       "ats": "greenhouse",
       "careers_url": "https://wise.jobs",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 18,
       "matched_count": 0
@@ -1669,6 +1855,7 @@
       "category": "AI / ML",
       "ats": "ashby",
       "careers_url": "https://writer.com/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 47,
       "matched_count": 3
@@ -1678,6 +1865,7 @@
       "category": "Enterprise SaaS",
       "ats": "ashby",
       "careers_url": "https://zapier.com/jobs",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 6,
       "matched_count": 0
@@ -1687,6 +1875,7 @@
       "category": "Enterprise SaaS",
       "ats": "ashby",
       "careers_url": "https://ziphq.com/careers",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 112,
       "matched_count": 5
@@ -1696,6 +1885,7 @@
       "category": "Robotics & Autonomous",
       "ats": "lever",
       "careers_url": "https://zoox.com/careers/",
+      "fiscal_year_start_month": 1,
       "ok": true,
       "raw_count": 248,
       "matched_count": 37
@@ -1705,6 +1895,7 @@
       "category": "Security",
       "ats": "greenhouse",
       "careers_url": "https://www.zscaler.com/careers",
+      "fiscal_year_start_month": 8,
       "ok": true,
       "raw_count": 361,
       "matched_count": 2

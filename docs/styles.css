@@ -153,6 +153,91 @@ a:hover {
   border-radius: 50%;
   background: var(--green);
   box-shadow: 0 0 0 3px var(--green-bg);
+  animation: pulseRing 2.2s ease-in-out infinite;
+}
+
+@keyframes pulseRing {
+  0%, 100% {
+    box-shadow: 0 0 0 3px var(--green-bg);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(52, 211, 153, 0);
+    transform: scale(1.08);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes barRise {
+  from {
+    transform: scaleY(0);
+    opacity: 0.3;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes lineDraw {
+  from {
+    stroke-dashoffset: var(--path-len, 1400);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes areaFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popBounce {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.26); }
+  100% { transform: scale(1); }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdropFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 /* Buttons */
@@ -228,7 +313,7 @@ a:hover {
 /* Stats Grid */
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 14px;
   margin-top: 22px;
 }
@@ -244,18 +329,483 @@ a:hover {
   border-radius: var(--radius);
   cursor: pointer;
   color: inherit;
-  transition: border-color 0.15s, transform 0.15s, background 0.15s;
+  transition: border-color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, box-shadow 0.2s ease;
+  animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stat-card:nth-child(2) { animation-delay: 0.05s; }
+.stat-card:nth-child(3) { animation-delay: 0.1s; }
+.stat-card:nth-child(4) { animation-delay: 0.15s; }
+.stat-card:nth-child(5) { animation-delay: 0.2s; }
+
+.stat-card-pay {
+  border-color: rgba(251, 191, 36, 0.32);
+  background: linear-gradient(135deg, var(--surface) 50%, var(--amber-bg));
+}
+
+.stat-card-pay .stat-value {
+  color: var(--amber);
+}
+
+.stat-card-pay:hover {
+  border-color: var(--amber);
+  box-shadow: 0 10px 26px rgba(251, 191, 36, 0.14);
 }
 
 .stat-card:hover {
   border-color: var(--accent);
-  transform: translateY(-1px);
+  transform: translateY(-3px);
   background: var(--surface-hover);
+  box-shadow: 0 10px 26px rgba(14, 165, 233, 0.12);
+}
+
+.stat-card:active {
+  transform: translateY(-1px) scale(0.99);
 }
 
 .stat-card-accent {
   border-color: rgba(52, 211, 153, 0.35);
   background: linear-gradient(135deg, var(--surface) 50%, var(--green-bg));
+}
+
+.stat-card-accent:hover {
+  border-color: var(--green);
+  box-shadow: 0 10px 26px rgba(52, 211, 153, 0.16);
+}
+
+/* Hiring Trends Panel */
+.trends-panel {
+  margin-top: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  animation: fadeSlideUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.trends-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.trends-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.trends-title-group h2 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.trends-scope-badge {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.trends-fiscal-note {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.trends-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.segmented-control {
+  display: inline-flex;
+  padding: 3px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  gap: 2px;
+}
+
+.seg-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease;
+}
+
+.seg-btn:hover {
+  color: var(--text);
+}
+
+.seg-btn.active {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(14, 165, 233, 0.35);
+}
+
+.trends-body {
+  margin-top: 14px;
+  overflow: hidden;
+  transition: opacity 0.25s ease;
+}
+
+.trends-body[hidden] {
+  display: none;
+}
+
+.fiscal-pills-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.fiscal-pills-bar[hidden] {
+  display: none;
+}
+
+.fiscal-pills-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.fiscal-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.fiscal-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.fiscal-pill:hover {
+  border-color: var(--accent);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.fiscal-pill.active {
+  background: var(--purple-bg);
+  border-color: var(--purple);
+  color: var(--purple);
+  font-weight: 600;
+}
+
+.fiscal-pill .fy-tag {
+  opacity: 0.72;
+  font-size: 0.69rem;
+  margin-left: 3px;
+}
+
+.trends-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.trends-legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.dot-swe { background: var(--accent); }
+.dot-senior { background: var(--purple); }
+
+.legend-line {
+  width: 16px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--green);
+  display: inline-block;
+}
+
+.trends-insights {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+}
+
+.insight-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.insight-pill strong {
+  color: var(--text);
+}
+
+.insight-pill.up {
+  background: var(--green-bg);
+  border-color: rgba(52, 211, 153, 0.35);
+  color: var(--green);
+}
+
+.chart-stage {
+  position: relative;
+  width: 100%;
+  min-height: 255px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 10px 10px 4px;
+  overflow: visible;
+}
+
+.trends-svg {
+  width: 100%;
+  height: 250px;
+  display: block;
+  overflow: visible;
+}
+
+.chart-grid-line {
+  stroke: var(--border);
+  stroke-dasharray: 3 4;
+  stroke-width: 1;
+  opacity: 0.75;
+}
+
+.chart-axis-text {
+  fill: var(--text-dim);
+  font-size: 11px;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-x-label {
+  fill: var(--text-muted);
+  font-size: 11px;
+  font-weight: 500;
+  font-family: inherit;
+}
+
+.chart-x-sub {
+  fill: var(--text-dim);
+  font-size: 9.5px;
+  font-family: inherit;
+}
+
+.chart-bar-group {
+  cursor: pointer;
+}
+
+.chart-bar-bg {
+  fill: transparent;
+  transition: fill 0.15s ease;
+}
+
+.chart-bar-group:hover .chart-bar-bg {
+  fill: rgba(148, 163, 184, 0.08);
+}
+
+.chart-bar-group.is-selected .chart-bar-bg {
+  fill: rgba(56, 189, 248, 0.13);
+  stroke: var(--accent);
+  stroke-width: 1;
+  stroke-dasharray: 3 2;
+}
+
+.chart-bar-rect {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: barRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: filter 0.15s ease, opacity 0.15s ease;
+}
+
+.chart-bar-group:hover .chart-bar-rect {
+  filter: brightness(1.18);
+}
+
+.chart-bar-value {
+  fill: var(--text-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  opacity: 0;
+  animation: areaFade 0.4s ease 0.35s forwards;
+}
+
+.chart-bar-group:hover .chart-bar-value,
+.chart-bar-group.is-selected .chart-bar-value {
+  fill: var(--text);
+}
+
+.chart-trend-area {
+  pointer-events: none;
+  animation: areaFade 0.7s ease 0.2s both;
+}
+
+.chart-trend-line {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+  stroke-dasharray: var(--path-len, 1400);
+  stroke-dashoffset: var(--path-len, 1400);
+  animation: lineDraw 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+}
+
+.chart-trend-dot {
+  fill: var(--surface);
+  stroke: var(--green);
+  stroke-width: 2.2;
+  pointer-events: none;
+  transition: r 0.15s ease;
+}
+
+.chart-tooltip {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  z-index: 25;
+  min-width: 195px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  font-size: 0.78rem;
+  pointer-events: none;
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.12s ease;
+}
+
+.chart-tooltip[hidden] {
+  display: none;
+}
+
+.tt-title {
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.tt-sub {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+
+.tt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 2px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.tt-row.tt-total {
+  border-top: 1px solid var(--border);
+  margin-top: 4px;
+  padding-top: 5px;
+  font-weight: 700;
+}
+
+.tt-delta {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.tt-delta.pos { background: var(--green-bg); color: var(--green); }
+.tt-delta.neg { background: var(--amber-bg); color: var(--amber); }
+
+.tt-hint {
+  margin-top: 6px;
+  font-size: 0.7rem;
+  color: var(--accent);
+}
+
+.trends-footnote {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+/* Active filter chips */
+.active-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-bg);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: var(--accent);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  animation: fadeSlideUp 0.2s ease both;
+}
+
+.filter-chip:hover {
+  border-color: var(--accent);
 }
 
 .stat-label {
@@ -471,7 +1021,8 @@ a:hover {
 
 .jobs-table tbody tr {
   border-bottom: 1px solid var(--border);
-  transition: background 0.12s;
+  transition: background 0.15s ease, transform 0.15s ease;
+  animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .jobs-table tbody tr:last-child {
@@ -581,6 +1132,67 @@ a:hover {
   margin-left: 4px;
 }
 
+/* Compensation cell */
+.comp-cell {
+  white-space: nowrap;
+}
+
+.comp-base {
+  display: block;
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.comp-unlisted {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+.comp-tags {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.pill-equity {
+  background: var(--green-bg);
+  color: var(--green);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  font-size: 0.69rem;
+  font-weight: 600;
+}
+
+.pill-bonus {
+  background: var(--amber-bg);
+  color: var(--amber);
+  font-size: 0.69rem;
+  font-weight: 600;
+}
+
+.levels-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 500;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.levels-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+}
+
 .loc-primary {
   display: block;
   color: var(--text);
@@ -661,12 +1273,14 @@ a:hover {
   background: var(--amber-bg);
   border-color: var(--amber);
   color: var(--amber);
+  animation: popBounce 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .icon-toggle.applied-active {
   background: var(--green-bg);
   border-color: var(--green);
   color: var(--green);
+  animation: popBounce 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .loading-cell {
@@ -714,11 +1328,13 @@ a:hover {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
   z-index: 60;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
+  animation: backdropFade 0.18s ease both;
 }
 
 .modal-backdrop[hidden] {
@@ -735,6 +1351,7 @@ a:hover {
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow);
+  animation: modalIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .modal-header {
@@ -815,6 +1432,12 @@ a:hover {
 }
 
 /* Responsive */
+@media (max-width: 1120px) {
+  .stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 900px) {
   .stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -848,5 +1471,45 @@ a:hover {
 @media (max-width: 520px) {
   .stats-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Toast notifications */
+.toast-stack {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 500;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  animation: toastIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast.is-leaving {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
