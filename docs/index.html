@@ -101,9 +101,26 @@
       </div>
 
       <div class="trends-body" id="trends-body">
-        <!-- Quick Fiscal Calendar Company Pills (visible in Financial Quarters mode) -->
-        <div class="fiscal-pills-bar" id="fiscal-pills-bar">
-          <span class="fiscal-pills-label">Fiscal Calendar:</span>
+        <!-- Company & Fiscal Calendar Filter (all tracked companies) -->
+        <div class="trends-company-bar" id="trends-company-bar">
+          <div class="trends-company-controls">
+            <span class="fiscal-pills-label" id="trends-company-label">Company Filter:</span>
+            <input
+              type="search"
+              id="trends-company-search"
+              class="trends-company-search"
+              placeholder="Search all tracked companies…"
+              autocomplete="off"
+              aria-label="Search tracked companies for trends"
+            />
+            <select id="trends-company-select" class="trends-company-select" aria-label="Select any tracked company for trends">
+              <option value="">All Tracked Companies</option>
+            </select>
+            <label class="checkbox-label trends-noncal-toggle" title="Filter pill strip to companies whose fiscal year starts outside January (e.g. NVIDIA, Microsoft, Salesforce, Snowflake, Qualcomm, Broadcom)">
+              <input type="checkbox" id="trends-noncal-only" />
+              <span>Custom FY only</span>
+            </label>
+          </div>
           <div class="fiscal-pills" id="fiscal-pills"></div>
         </div>
 

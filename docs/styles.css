@@ -468,16 +468,51 @@ a:hover {
   display: none;
 }
 
-.fiscal-pills-bar {
+.trends-company-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.trends-company-controls {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 12px;
   flex-wrap: wrap;
 }
 
-.fiscal-pills-bar[hidden] {
-  display: none;
+.trends-company-search,
+.trends-company-select {
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.8rem;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.trends-company-search {
+  flex: 1 1 200px;
+  max-width: 260px;
+}
+
+.trends-company-select {
+  flex: 1 1 220px;
+  max-width: 300px;
+  cursor: pointer;
+}
+
+.trends-company-search:focus,
+.trends-company-select:focus {
+  border-color: var(--accent);
+}
+
+.trends-noncal-toggle {
+  font-size: 0.76rem;
+  white-space: nowrap;
 }
 
 .fiscal-pills-label {
@@ -493,10 +528,24 @@ a:hover {
   display: flex;
   align-items: center;
   gap: 6px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding: 2px 0 6px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.fiscal-pills::-webkit-scrollbar {
+  height: 6px;
+}
+
+.fiscal-pills::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
 }
 
 .fiscal-pill {
+  flex: 0 0 auto;
   padding: 4px 10px;
   border-radius: 999px;
   border: 1px solid var(--border);
@@ -505,7 +554,16 @@ a:hover {
   font-size: 0.75rem;
   font-weight: 500;
   cursor: pointer;
+  white-space: nowrap;
   transition: all 0.16s ease;
+}
+
+.fiscal-pill.is-custom-fy {
+  border-color: rgba(192, 132, 252, 0.35);
+}
+
+.fiscal-pill.is-zero {
+  opacity: 0.58;
 }
 
 .fiscal-pill:hover {
@@ -519,12 +577,20 @@ a:hover {
   border-color: var(--purple);
   color: var(--purple);
   font-weight: 600;
+  opacity: 1;
 }
 
 .fiscal-pill .fy-tag {
-  opacity: 0.72;
+  opacity: 0.75;
+  font-size: 0.69rem;
+  margin-left: 4px;
+}
+
+.fiscal-pill .pill-cnt {
+  opacity: 0.7;
   font-size: 0.69rem;
   margin-left: 3px;
+  font-variant-numeric: tabular-nums;
 }
 
 .trends-meta-row {

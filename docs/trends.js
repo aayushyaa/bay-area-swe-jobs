@@ -284,7 +284,9 @@
         "text-anchor": "middle",
         class: "chart-axis-text",
       });
-      empty.textContent = "No dated job postings match the current filters.";
+      empty.textContent = series.singleCompany
+        ? `No currently open Bay Area SWE/Sr. SWE postings for ${series.scopeLabel} under active filters.`
+        : "No dated job postings match the current filters.";
       svg.appendChild(empty);
       tooltip.hidden = true;
       return;

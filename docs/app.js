@@ -27,6 +27,8 @@
     hideApplied: false,
     chartMode: "quarterly", // "quarterly" | "monthly" | "yearly"
     chartExpanded: true,
+    trendsCompanyQuery: "",
+    trendsNonCalOnly: false,
     periodFilter: null, // { mode, key, label, singleCompany }
     saved: new Set(readJsonStorage(STORAGE_SAVED, [])),
     applied: new Set(readJsonStorage(STORAGE_APPLIED, [])),
@@ -52,7 +54,11 @@
     trendsSvg: document.getElementById("trends-svg"),
     chartStage: document.getElementById("chart-stage"),
     chartTooltip: document.getElementById("chart-tooltip"),
-    fiscalPillsBar: document.getElementById("fiscal-pills-bar"),
+    trendsCompanyBar: document.getElementById("trends-company-bar"),
+    trendsCompanyLabel: document.getElementById("trends-company-label"),
+    trendsCompanySearch: document.getElementById("trends-company-search"),
+    trendsCompanySelect: document.getElementById("trends-company-select"),
+    trendsNoncalOnly: document.getElementById("trends-noncal-only"),
     fiscalPills: document.getElementById("fiscal-pills"),
     toggleTrendsBtn: document.getElementById("toggle-trends-btn"),
     tabCount24h: document.getElementById("tab-count-24h"),
@@ -418,22 +424,67 @@
     }
   }
 
-  function populateFilterSelects() {
-    const companyCounts = new Map();
-    const categoryCounts = new Map();
-
+  function getAllTrackedCompanies() {
+    const byName = new Map();
+    if (state.meta && Array.isArray(state.meta.companies)) {
+      for (const c of state.meta.companies) {
+        byName.set(c.name, {
+          name: c.name,
+          category: c.category || "Tech",
+          ats: c.ats || "",
+          fyStart: c.fiscal_year_start_month || 1,
+          count: 0,
+        });
+      }
+    }
     for (const job of state.jobs) {
-      companyCounts.set(job.company, (companyCounts.get(job.company) || 0) + 1);
-      categoryCounts.set(job.category, (categoryCounts.get(job.category) || 0) + 1);
+      if (!byName.has(job.company)) {
+        byName.set(job.company, {
+          name: job.company,
+          category: job.category || "Tech",
+          ats: job.ats || "",
+          fyStart: job.fiscal_year_start_month || 1,
+          count: 0,
+        });
+      }
+      byName.get(job.company).count++;
+    }
+    return [...byName.values()];
+  }
+
+  function populateFilterSelects() {
+    const allCompanies = getAllTrackedCompanies();
+    const hiring = allCompanies.filter((c) => c.count > 0).sort((a, b) => a.name.localeCompare(b.name));
+    const idle = allCompanies.filter((c) => c.count === 0).sort((a, b) => a.name.localeCompare(b.name));
+
+    const optHtml = (c, includeFy) => {
+      const fyPart = includeFy ? ` · FY ${MONTH_SHORT[c.fyStart - 1]}` : "";
+      return `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)} (${c.count}${fyPart})</option>`;
+    };
+
+    els.companyFilter.innerHTML =
+      `<option value="">All Companies (${hiring.length} hiring)</option>` +
+      `<optgroup label="Hiring Now (${hiring.length})">${hiring.map((c) => optHtml(c, false)).join("")}</optgroup>` +
+      (idle.length
+        ? `<optgroup label="Tracked — 0 Open Bay Area SWE (${idle.length})">${idle.map((c) => optHtml(c, false)).join("")}</optgroup>`
+        : "");
+
+    if (els.trendsCompanySelect) {
+      els.trendsCompanySelect.innerHTML =
+        `<option value="">All Tracked Companies (${allCompanies.length})</option>` +
+        `<optgroup label="Hiring Now (${hiring.length})">${hiring.map((c) => optHtml(c, true)).join("")}</optgroup>` +
+        (idle.length
+          ? `<optgroup label="Tracked — 0 Open Roles (${idle.length})">${idle.map((c) => optHtml(c, true)).join("")}</optgroup>`
+          : "");
+    }
+    if (els.trendsCompanyLabel) {
+      els.trendsCompanyLabel.textContent = `Companies (${allCompanies.length}):`;
     }
 
-    const sortedCompanies = [...companyCounts.entries()].sort((a, b) => a[0].localeCompare(b[0]));
-    els.companyFilter.innerHTML =
-      '<option value="">All Companies</option>' +
-      sortedCompanies
-        .map(([name, count]) => `<option value="${escapeHtml(name)}">${escapeHtml(name)} (${count})</option>`)
-        .join("");
-
+    const categoryCounts = new Map();
+    for (const job of state.jobs) {
+      categoryCounts.set(job.category, (categoryCounts.get(job.category) || 0) + 1);
+    }
     const sortedCategories = [...categoryCounts.entries()].sort((a, b) => b[1] - a[1]);
     els.categoryFilter.innerHTML =
       '<option value="">All Categories</option>' +
@@ -467,39 +518,52 @@
     return job.salary_max || job.salary_min || 0;
   }
 
+  function syncCompanyControls() {
+    if (els.companyFilter) els.companyFilter.value = state.company;
+    if (els.trendsCompanySelect) els.trendsCompanySelect.value = state.company;
+  }
+
   function renderFiscalCompanyPills() {
     if (!els.fiscalPills) return;
-    const counts = new Map();
-    const fyStarts = new Map();
-    for (const j of state.jobs) {
-      counts.set(j.company, (counts.get(j.company) || 0) + 1);
-      if (!fyStarts.has(j.company)) fyStarts.set(j.company, j.fiscal_year_start_month || 1);
-    }
+    const allCompanies = getAllTrackedCompanies();
+    const q = state.trendsCompanyQuery.trim().toLowerCase();
 
-    // Highlight top non-calendar fiscal year companies + top overall hiring companies
-    const nonCal = [...counts.entries()]
-      .filter(([name]) => (fyStarts.get(name) || 1) !== 1)
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 7);
-    const calTop = [...counts.entries()]
-      .filter(([name]) => (fyStarts.get(name) || 1) === 1)
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 4);
+    let list = allCompanies.filter((c) => {
+      if (state.trendsNonCalOnly && c.fyStart === 1) return false;
+      if (q) {
+        const hay = `${c.name} ${c.category} fy ${MONTH_SHORT[c.fyStart - 1]}`.toLowerCase();
+        return hay.includes(q);
+      }
+      // Without a search query, show all hiring companies (plus any currently selected 0-job company)
+      return c.count > 0 || c.name === state.company;
+    });
 
-    const featured = [...nonCal, ...calTop];
-    if (state.company && !featured.some(([name]) => name === state.company) && counts.has(state.company)) {
-      featured.unshift([state.company, counts.get(state.company)]);
-    }
+    // Sort: selected company first (if any), then hiring count desc, then alphabetical
+    list.sort((a, b) => {
+      if (a.name === state.company) return -1;
+      if (b.name === state.company) return 1;
+      return b.count - a.count || a.name.localeCompare(b.name);
+    });
 
     const pillsHtml = [
-      `<button type="button" class="fiscal-pill ${!state.company ? "active" : ""}" data-fiscal-company="">All Companies</button>`,
-      ...featured.map(([name]) => {
-        const fyM = fyStarts.get(name) || 1;
-        const fyTag = MONTH_SHORT[fyM - 1];
-        const active = state.company === name ? "active" : "";
-        return `<button type="button" class="fiscal-pill ${active}" data-fiscal-company="${escapeHtml(name)}">${escapeHtml(name)}<span class="fy-tag">FY ${fyTag}</span></button>`;
+      `<button type="button" class="fiscal-pill ${!state.company ? "active" : ""}" data-fiscal-company="">All (${allCompanies.length})</button>`,
+      ...list.map((c) => {
+        const fyTag = MONTH_SHORT[c.fyStart - 1];
+        const cls = [
+          "fiscal-pill",
+          state.company === c.name ? "active" : "",
+          c.fyStart !== 1 ? "is-custom-fy" : "",
+          c.count === 0 ? "is-zero" : "",
+        ]
+          .filter(Boolean)
+          .join(" ");
+        return `<button type="button" class="${cls}" data-fiscal-company="${escapeHtml(c.name)}" title="${escapeHtml(c.name)} · ${c.count} open Bay Area SWE roles · FY starts ${fyTag}">${escapeHtml(c.name)}<span class="pill-cnt">${c.count}</span><span class="fy-tag">FY ${fyTag}</span></button>`;
       }),
     ];
+
+    if (q && list.length === 0) {
+      pillsHtml.push(`<span class="trends-fiscal-note">No tracked companies match "${escapeHtml(state.trendsCompanyQuery)}"</span>`);
+    }
     els.fiscalPills.innerHTML = pillsHtml.join("");
   }
 
@@ -539,10 +603,8 @@
 
   function renderTrends(baseJobs) {
     if (!window.JobTrends || !els.trendsSvg) return;
-    els.fiscalPillsBar.hidden = state.chartMode !== "quarterly";
-    if (state.chartMode === "quarterly") {
-      renderFiscalCompanyPills();
-    }
+    syncCompanyControls();
+    renderFiscalCompanyPills();
 
     const companyMeta =
       state.company && state.meta && Array.isArray(state.meta.companies)
@@ -935,7 +997,30 @@
       });
     }
 
-    // Fiscal calendar quick company pills
+    // Trends company search, dropdown, non-calendar FY toggle, and pills (all 186 tracked companies)
+    if (els.trendsCompanySearch) {
+      els.trendsCompanySearch.addEventListener("input", (e) => {
+        state.trendsCompanyQuery = e.target.value;
+        renderFiscalCompanyPills();
+      });
+    }
+
+    if (els.trendsCompanySelect) {
+      els.trendsCompanySelect.addEventListener("change", (e) => {
+        state.company = e.target.value;
+        state.periodFilter = null;
+        syncCompanyControls();
+        applyFiltersAndRender();
+      });
+    }
+
+    if (els.trendsNoncalOnly) {
+      els.trendsNoncalOnly.addEventListener("change", (e) => {
+        state.trendsNonCalOnly = e.target.checked;
+        renderFiscalCompanyPills();
+      });
+    }
+
     if (els.fiscalPills) {
       els.fiscalPills.addEventListener("click", (e) => {
         const pill = e.target.closest("[data-fiscal-company]");
@@ -943,7 +1028,7 @@
         const co = pill.dataset.fiscalCompany;
         state.company = co;
         state.periodFilter = null;
-        els.companyFilter.value = co;
+        syncCompanyControls();
         applyFiltersAndRender();
       });
     }
@@ -958,7 +1043,7 @@
         if (kind === "company") {
           state.company = "";
           state.periodFilter = null;
-          els.companyFilter.value = "";
+          syncCompanyControls();
         }
         if (kind === "salary") {
           state.salaryFilter = "";
@@ -991,6 +1076,7 @@
     els.companyFilter.addEventListener("change", (e) => {
       state.company = e.target.value;
       state.periodFilter = null;
+      syncCompanyControls();
       applyFiltersAndRender();
     });
 
@@ -1027,8 +1113,12 @@
       state.salaryFilter = "";
       state.periodFilter = null;
       state.hideApplied = false;
+      state.trendsCompanyQuery = "";
+      state.trendsNonCalOnly = false;
       els.searchInput.value = "";
-      els.companyFilter.value = "";
+      syncCompanyControls();
+      if (els.trendsCompanySearch) els.trendsCompanySearch.value = "";
+      if (els.trendsNoncalOnly) els.trendsNoncalOnly.checked = false;
       els.regionFilter.value = "";
       els.categoryFilter.value = "";
       els.salaryFilter.value = "";
@@ -1054,7 +1144,8 @@
       const companyBtn = e.target.closest("[data-filter-company]");
       if (companyBtn) {
         state.company = companyBtn.dataset.filterCompany;
-        els.companyFilter.value = state.company;
+        state.periodFilter = null;
+        syncCompanyControls();
         applyFiltersAndRender();
         return;
       }
@@ -1098,7 +1189,8 @@
       const btn = e.target.closest("[data-modal-company]");
       if (!btn) return;
       state.company = btn.dataset.modalCompany;
-      els.companyFilter.value = state.company;
+      state.periodFilter = null;
+      syncCompanyControls();
       closeCompaniesModal();
       applyFiltersAndRender();
     });
