@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-09T05:58:58.411958Z",
-  "duration_seconds": 102.5,
+  "updated_at": "2026-12-09T06:02:19.088864Z",
+  "duration_seconds": 147.4,
   "total_jobs": 1382,
   "new_24h": 24,
   "new_7d": 83,
@@ -12,9 +12,9 @@
   "median_base_senior": 213000,
   "companies_monitored": 186,
   "companies_hiring": 110,
-  "sources_ok": 183,
-  "sources_failed": 3,
-  "carried_forward": 4,
+  "sources_ok": 182,
+  "sources_failed": 4,
+  "carried_forward": 2,
   "by_region": {
     "San Francisco": 589,
     "South Bay": 480,
@@ -213,9 +213,10 @@
       "ats": "workday",
       "careers_url": "https://www.autodesk.com/careers",
       "fiscal_year_start_month": 2,
-      "ok": true,
+      "ok": false,
       "raw_count": 0,
-      "matched_count": 0
+      "matched_count": 0,
+      "error": "HTTPError: HTTP Error 429: HTTP Error 429"
     },
     {
       "name": "Baseten",
@@ -324,9 +325,10 @@
       "ats": "workday",
       "careers_url": "https://www.cadence.com/en_US/home/company/careers.html",
       "fiscal_year_start_month": 1,
-      "ok": true,
-      "raw_count": 67,
-      "matched_count": 2
+      "ok": false,
+      "raw_count": 0,
+      "matched_count": 2,
+      "error": "HTTPError: HTTP Error 429: HTTP Error 429"
     },
     {
       "name": "Carta",
@@ -814,10 +816,9 @@
       "ats": "workday",
       "careers_url": "https://jobs.intel.com",
       "fiscal_year_start_month": 1,
-      "ok": false,
-      "raw_count": 0,
-      "matched_count": 4,
-      "error": "HTTPError: HTTP Error 429: HTTP Error 429"
+      "ok": true,
+      "raw_count": 60,
+      "matched_count": 4
     },
     {
       "name": "Intercom",
