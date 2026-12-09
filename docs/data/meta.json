@@ -1,30 +1,30 @@
 {
-  "updated_at": "2026-12-09T06:17:08.948091Z",
-  "duration_seconds": 112.9,
-  "total_jobs": 1382,
-  "new_24h": 24,
-  "new_7d": 83,
-  "swe_count": 760,
-  "senior_swe_count": 622,
-  "jobs_with_salary": 976,
-  "jobs_with_equity": 1125,
-  "median_base_swe": 244500,
+  "updated_at": "2026-12-09T06:29:19.489379Z",
+  "duration_seconds": 148.2,
+  "total_jobs": 1607,
+  "new_24h": 33,
+  "new_7d": 126,
+  "swe_count": 939,
+  "senior_swe_count": 668,
+  "jobs_with_salary": 1016,
+  "jobs_with_equity": 1165,
+  "median_base_swe": 240000,
   "median_base_senior": 213000,
-  "companies_monitored": 186,
-  "companies_hiring": 110,
-  "sources_ok": 186,
-  "sources_failed": 0,
-  "carried_forward": 0,
+  "companies_monitored": 189,
+  "companies_hiring": 113,
+  "sources_ok": 185,
+  "sources_failed": 4,
+  "carried_forward": 64,
   "by_region": {
-    "San Francisco": 589,
-    "South Bay": 480,
-    "Peninsula": 283,
-    "Bay Area": 20,
+    "South Bay": 601,
+    "San Francisco": 591,
+    "Peninsula": 382,
+    "Bay Area": 23,
     "East Bay": 10
   },
   "by_category": {
+    "Big Tech": 467,
     "AI / ML": 358,
-    "Big Tech": 242,
     "Consumer": 157,
     "Robotics & Autonomous": 156,
     "Fintech": 132,
@@ -168,6 +168,16 @@
       "matched_count": 4
     },
     {
+      "name": "Apple",
+      "category": "Big Tech",
+      "ats": "apple",
+      "careers_url": "https://jobs.apple.com",
+      "fiscal_year_start_month": 10,
+      "ok": true,
+      "raw_count": 234,
+      "matched_count": 65
+    },
+    {
       "name": "Asana",
       "category": "Enterprise SaaS",
       "ats": "greenhouse",
@@ -213,9 +223,10 @@
       "ats": "workday",
       "careers_url": "https://www.autodesk.com/careers",
       "fiscal_year_start_month": 2,
-      "ok": true,
+      "ok": false,
       "raw_count": 0,
-      "matched_count": 0
+      "matched_count": 0,
+      "error": "HTTPError: HTTP Error 429: HTTP Error 429"
     },
     {
       "name": "Baseten",
@@ -323,9 +334,10 @@
       "ats": "workday",
       "careers_url": "https://www.cadence.com/en_US/home/company/careers.html",
       "fiscal_year_start_month": 1,
-      "ok": true,
-      "raw_count": 67,
-      "matched_count": 2
+      "ok": false,
+      "raw_count": 0,
+      "matched_count": 2,
+      "error": "HTTPError: HTTP Error 429: HTTP Error 429"
     },
     {
       "name": "Carta",
@@ -728,6 +740,16 @@
       "matched_count": 19
     },
     {
+      "name": "Google",
+      "category": "Big Tech",
+      "ats": "google",
+      "careers_url": "https://www.google.com/about/careers/applications/",
+      "fiscal_year_start_month": 1,
+      "ok": true,
+      "raw_count": 200,
+      "matched_count": 40
+    },
+    {
       "name": "Gorgias",
       "category": "Enterprise SaaS",
       "ats": "ashby",
@@ -924,7 +946,7 @@
       "careers_url": "https://www.marvell.com/company/careers.html",
       "fiscal_year_start_month": 2,
       "ok": true,
-      "raw_count": 80,
+      "raw_count": 60,
       "matched_count": 0
     },
     {
@@ -968,14 +990,25 @@
       "matched_count": 1
     },
     {
+      "name": "Meta",
+      "category": "Big Tech",
+      "ats": "meta",
+      "careers_url": "https://www.metacareers.com",
+      "fiscal_year_start_month": 1,
+      "ok": true,
+      "raw_count": 325,
+      "matched_count": 120
+    },
+    {
       "name": "Microsoft",
       "category": "Big Tech",
       "ats": "eightfold",
       "careers_url": "https://careers.microsoft.com",
       "fiscal_year_start_month": 7,
-      "ok": true,
-      "raw_count": 116,
-      "matched_count": 29
+      "ok": false,
+      "raw_count": 0,
+      "matched_count": 29,
+      "error": "HTTPError: HTTP Error 429: HTTP Error 429"
     },
     {
       "name": "Miro",
@@ -1063,9 +1096,10 @@
       "ats": "eightfold",
       "careers_url": "https://jobs.netflix.com",
       "fiscal_year_start_month": 1,
-      "ok": true,
-      "raw_count": 95,
-      "matched_count": 33
+      "ok": false,
+      "raw_count": 0,
+      "matched_count": 33,
+      "error": "HTTPError: HTTP Error 429: HTTP Error 429"
     },
     {
       "name": "Netlify",
