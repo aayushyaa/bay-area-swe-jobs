@@ -1,0 +1,73 @@
+name: Daily Bay Area SWE Job Sync & Deploy Pages
+
+on:
+  schedule:
+    # Runs once every 24 hours at 14:00 UTC (6:00 AM PST / 7:00 AM PDT)
+    - cron: "0 14 * * *"
+  workflow_dispatch:
+  push:
+    branches: ["main"]
+    paths:
+      - "docs/**"
+      - "backend/**"
+      - "config/**"
+      - ".github/workflows/update-jobs.yml"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "bay-area-swe-jobs-pages"
+  cancel-in-progress: false
+
+jobs:
+  fetch-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch open Bay Area SWE & Senior SWE jobs from ATS APIs
+        run: python3 -m backend.fetch_jobs
+
+      - name: Commit updated job data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/jobs.json docs/data/meta.json docs/data/history.json
+          if git diff --staged --quiet; then
+            echo "No changes in job data."
+          else
+            TOTAL=$(python3 -c 'import json; print(json.load(open("docs/data/meta.json"))["total_jobs"])')
+            NEW24=$(python3 -c 'import json; print(json.load(open("docs/data/meta.json"))["new_24h"])')
+            git commit -m "chore(data): daily sync — ${TOTAL} open roles (${NEW24} new in 24h)"
+            git push
+          fi
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "docs"
+
+  deploy:
+    needs: fetch-and-commit
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

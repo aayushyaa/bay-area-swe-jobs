@@ -1,0 +1,1713 @@
+{
+  "updated_at": "2026-12-09T05:13:03.304642Z",
+  "duration_seconds": 148.4,
+  "total_jobs": 1401,
+  "new_24h": 15,
+  "new_7d": 82,
+  "swe_count": 783,
+  "senior_swe_count": 618,
+  "companies_monitored": 186,
+  "companies_hiring": 109,
+  "sources_ok": 184,
+  "sources_failed": 2,
+  "carried_forward": 0,
+  "by_region": {
+    "San Francisco": 596,
+    "South Bay": 494,
+    "Peninsula": 281,
+    "Bay Area": 20,
+    "East Bay": 10
+  },
+  "by_category": {
+    "AI / ML": 358,
+    "Big Tech": 245,
+    "Consumer": 158,
+    "Robotics & Autonomous": 155,
+    "Fintech": 132,
+    "AI & Semiconductors": 92,
+    "Data & AI": 82,
+    "Enterprise SaaS": 76,
+    "Security": 41,
+    "Cloud & Infra": 39,
+    "Developer Tools": 16,
+    "Bio & Health Tech": 7
+  },
+  "companies": [
+    {
+      "name": "Abridge",
+      "category": "AI / ML",
+      "ats": "ashby",
+      "careers_url": "https://www.abridge.com/careers",
+      "ok": true,
+      "raw_count": 33,
+      "matched_count": 0
+    },
+    {
+      "name": "Adyen",
+      "category": "Fintech",
+      "ats": "greenhouse",
+      "careers_url": "https://careers.adyen.com",
+      "ok": true,
+      "raw_count": 236,
+      "matched_count": 3
+    },
+    {
+      "name": "Aeva",
+      "category": "Robotics & Autonomous",
+      "ats": "lever",
+      "careers_url": "https://www.aeva.com/careers/",
+      "ok": true,
+      "raw_count": 47,
+      "matched_count": 0
+    },
+    {
+      "name": "Affirm",
+      "category": "Fintech",
+      "ats": "greenhouse",
+      "careers_url": "https://www.affirm.com/careers",
+      "ok": true,
+      "raw_count": 224,
+      "matched_count": 0
+    },
+    {
+      "name": "Airbnb",
+      "category": "Consumer",
+      "ats": "greenhouse",
+      "careers_url": "https://careers.airbnb.com",
+      "ok": true,
+      "raw_count": 184,
+      "matched_count": 2
+    },
+    {
+      "name": "Airtable",
+      "category": "Enterprise SaaS",
+      "ats": "greenhouse",
+      "careers_url": "https://www.airtable.com/careers",
+      "ok": true,
+      "raw_count": 9,
+      "matched_count": 0
+    },
+    {
+      "name": "Alchemy",
+      "category": "Fintech",
+      "ats": "ashby",
+      "careers_url": "https://www.alchemy.com/careers",
+      "ok": true,
+      "raw_count": 14,
+      "matched_count": 2
+    },
+    {
+      "name": "Algolia",
+      "category": "Developer Tools",
+      "ats": "greenhouse",
+      "careers_url": "https://www.algolia.com/careers/",
+      "ok": true,
+      "raw_count": 26,
+      "matched_count": 0
+    },
+    {
+      "name": "Amazon",
+      "category": "Big Tech",
+      "ats": "amazon",
+      "careers_url": "https://www.amazon.jobs",
+      "ok": true,
+      "raw_count": 286,
+      "matched_count": 180
+    },
+    {
+      "name": "Amplitude",
+      "category": "Enterprise SaaS",
+      "ats": "ashby",
+      "careers_url": "https://amplitude.com/careers",
+      "ok": true,
+      "raw_count": 52,
+      "matched_count": 4
+    },
+    {
+      "name": "Anduril",
+      "category": "Robotics & Autonomous",
+      "ats": "greenhouse",
+      "careers_url": "https://www.anduril.com/careers/",
+      "ok": true,
+      "raw_count": 2628,
+      "matched_count": 0
+    },
+    {
+      "name": "Anthropic",
+      "category": "AI / ML",
+      "ats": "greenhouse",
+      "careers_url": "https://www.anthropic.com/careers",
+      "ok": true,
+      "raw_count": 681,
+      "matched_count": 21
+    },
+    {
+      "name": "Anyscale",
+      "category": "AI / ML",
+      "ats": "ashby",
+      "careers_url": "https://www.anyscale.com/careers",
+      "ok": true,
+      "raw_count": 24,
+      "matched_count": 4
+    },
+    {
+      "name": "Asana",
+      "category": "Enterprise SaaS",
+      "ats": "greenhouse",
+      "careers_url": "https://asana.com/jobs",
+      "ok": true,
+      "raw_count": 105,
+      "matched_count": 1
+    },
+    {
+      "name": "Ashby",
+      "category": "Enterprise SaaS",
+      "ats": "ashby",
+      "careers_url": "https://www.ashbyhq.com/careers",
+      "ok": true,
+      "raw_count": 73,
+      "matched_count": 0
+    },
+    {
+      "name": "Astronomer",
+      "category": "Data & AI",
+      "ats": "ashby",
+      "careers_url": "https://www.astronomer.io/careers/",
+      "ok": true,
+      "raw_count": 22,
+      "matched_count": 1
+    },
+    {
+      "name": "Attio",
+      "category": "Enterprise SaaS",
+      "ats": "ashby",
+      "careers_url": "https://attio.com/careers",
+      "ok": true,
+      "raw_count": 26,
+      "matched_count": 0
+    },
+    {
+      "name": "Autodesk",
+      "category": "Enterprise SaaS",
+      "ats": "workday",
+      "careers_url": "https://www.autodesk.com/careers",
+      "ok": false,
+      "raw_count": 0,
+      "matched_count": 0,
+      "error": "HTTPError: HTTP Error 429: HTTP Error 429"
+    },
+    {
+      "name": "Baseten",
+      "category": "AI / ML",
+      "ats": "ashby",
+      "careers_url": "https://www.baseten.co/careers/",
+      "ok": true,
+      "raw_count": 114,
+      "matched_count": 30
+    },
+    {
+      "name": "Benchling",
+      "category": "Bio & Health Tech",
+      "ats": "ashby",
+      "careers_url": "https://www.benchling.com/careers",
+      "ok": true,
+      "raw_count": 59,
+      "matched_count": 7
+    },
+    {
+      "name": "Bitwarden",
+      "category": "Security",
+      "ats": "greenhouse",
+      "careers_url": "https://bitwarden.com/careers/",
+      "ok": true,
+      "raw_count": 33,
+      "matched_count": 0
+    },
+    {
+      "name": "Blend",
+      "category": "Fintech",
+      "ats": "greenhouse",
+      "careers_url": "https://blend.com/company/careers/",
+      "ok": true,
+      "raw_count": 12,
+      "matched_count": 0
+    },
+    {
+      "name": "Block",
+      "category": "Fintech",
+      "ats": "greenhouse",
+      "careers_url": "https://block.xyz/careers",
+      "ok": true,
+      "raw_count": 183,
+      "matched_count": 11
+    },
+    {
+      "name": "Bosch",
+      "category": "Robotics & Autonomous",
+      "ats": "smartrecruiters",
+      "careers_url": "https://www.bosch.us/careers/",
+      "ok": true,
+      "raw_count": 500,
+      "matched_count": 0
+    },
+    {
+      "name": "Box",
+      "category": "Enterprise SaaS",
+      "ats": "greenhouse",
+      "careers_url": "https://www.box.com/careers",
+      "ok": true,
+      "raw_count": 137,
+      "matched_count": 11
+    },
+    {
+      "name": "Brex",
+      "category": "Fintech",
+      "ats": "greenhouse",
+      "careers_url": "https://www.brex.com/careers",
+      "ok": true,
+      "raw_count": 264,
+      "matched_count": 7
+    },
+    {
+      "name": "Broadcom",
+      "category": "AI & Semiconductors",
+      "ats": "workday",
+      "careers_url": "https://www.broadcom.com/company/careers",
+      "ok": true,
+      "raw_count": 0,
+      "matched_count": 0
+    },
+    {
+      "name": "Buildkite",
+      "category": "Developer Tools",
+      "ats": "greenhouse",
+      "careers_url": "https://buildkite.com/careers",
+      "ok": true,
+      "raw_count": 16,
+      "matched_count": 0
+    },
+    {
+      "name": "Cadence",
+      "category": "AI & Semiconductors",
+      "ats": "workday",
+      "careers_url": "https://www.cadence.com/en_US/home/company/careers.html",
+      "ok": false,
+      "raw_count": 0,
+      "matched_count": 0,
+      "error": "HTTPError: HTTP Error 429: HTTP Error 429"
+    },
+    {
+      "name": "Carta",
+      "category": "Fintech",
+      "ats": "greenhouse",
+      "careers_url": "https://carta.com/careers/",
+      "ok": true,
+      "raw_count": 75,
+      "matched_count": 0
+    },
+    {
+      "name": "Cerebras",
+      "category": "AI & Semiconductors",
+      "ats": "ashby",
+      "careers_url": "https://www.cerebras.ai/careers",
+      "ok": true,
+      "raw_count": 109,
+      "matched_count": 19
+    },
+    {
+      "name": "Chainguard",
+      "category": "Security",
+      "ats": "greenhouse",
+      "careers_url": "https://www.chainguard.dev/careers",
+      "ok": true,
+      "raw_count": 102,
+      "matched_count": 0
+    },
+    {
+      "name": "Character.AI",
+      "category": "AI / ML",
+      "ats": "ashby",
+      "careers_url": "https://character.ai/careers",
+      "ok": true,
+      "raw_count": 13,
+      "matched_count": 6
+    },
+    {
+      "name": "Checkr",
+      "category": "Enterprise SaaS",
+      "ats": "greenhouse",
+      "careers_url": "https://checkr.com/company/careers",
+      "ok": true,
+      "raw_count": 35,
+      "matched_count": 4
+    },
+    {
+      "name": "Chime",
+      "category": "Fintech",
+      "ats": "greenhouse",
+      "careers_url": "https://www.chime.com/careers/",
+      "ok": true,
+      "raw_count": 78,
+      "matched_count": 17
+    },
+    {
+      "name": "Circle",
+      "category": "Fintech",
+      "ats": "ashby",
+      "careers_url": "https://www.circle.com/en/careers",
+      "ok": true,
+      "raw_count": 2,
+      "matched_count": 0
+    },
+    {
+      "name": "CircleCI",
+      "category": "Developer Tools",
+      "ats": "greenhouse",
+      "careers_url": "https://circleci.com/careers/",
+      "ok": true,
+      "raw_count": 15,
+      "matched_count": 0
+    },
+    {
+      "name": "Clerk",
+      "category": "Developer Tools",
+      "ats": "ashby",
+      "careers_url": "https://clerk.com/careers",
+      "ok": true,
+      "raw_count": 2,
+      "matched_count": 0
+    },
+    {
+      "name": "ClickHouse",
+      "category": "Data & AI",
+      "ats": "ashby",
+      "careers_url": "https://clickhouse.com/company/careers",
+      "ok": true,
+      "raw_count": 211,
+      "matched_count": 22
+    },
+    {
+      "name": "Cloudflare",
+      "category": "Cloud & Infra",
+      "ats": "greenhouse",
+      "careers_url": "https://www.cloudflare.com/careers/",
+      "ok": true,
+      "raw_count": 540,
+      "matched_count": 0
+    },
+    {
+      "name": "Cockroach Labs",
+      "category": "Cloud & Infra",
+      "ats": "greenhouse",
+      "careers_url": "https://www.cockroachlabs.com/careers/",
+      "ok": true,
+      "raw_count": 7,
+      "matched_count": 0
+    },
+    {
+      "name": "Cognition",
+      "category": "AI / ML",
+      "ats": "ashby",
+      "careers_url": "https://cognition.ai/careers",
+      "ok": true,
+      "raw_count": 129,
+      "matched_count": 3
+    },
+    {
+      "name": "Cohere",
+      "category": "AI / ML",
+      "ats": "ashby",
+      "careers_url": "https://cohere.com/careers",
+      "ok": true,
+      "raw_count": 108,
+      "matched_count": 2
+    },
+    {
+      "name": "Coinbase",
+      "category": "Fintech",
+      "ats": "greenhouse",
+      "careers_url": "https://www.coinbase.com/careers",
+      "ok": true,
+      "raw_count": 255,
+      "matched_count": 0
+    },
+    {
+      "name": "CoreWeave",
+      "category": "AI / ML",
+      "ats": "greenhouse",
+      "careers_url": "https://www.coreweave.com/careers",
+      "ok": true,
+      "raw_count": 324,
+      "matched_count": 28
+    },
+    {
+      "name": "Coursera",
+      "category": "Consumer",
+      "ats": "greenhouse",
+      "careers_url": "https://about.coursera.org/careers/",
+      "ok": true,
+      "raw_count": 42,
+      "matched_count": 0
+    },
+    {
+      "name": "Cresta",
+      "category": "AI / ML",
+      "ats": "greenhouse",
+      "careers_url": "https://cresta.com/careers/",
+      "ok": true,
+      "raw_count": 67,
+      "matched_count": 1
+    },
+    {
+      "name": "Cribl",
+      "category": "Cloud & Infra",
+      "ats": "ashby",
+      "careers_url": "https://cribl.io/careers/",
+      "ok": true,
+      "raw_count": 73,
+      "matched_count": 0
+    },
+    {
+      "name": "Crusoe",
+      "category": "AI / ML",
+      "ats": "ashby",
+      "careers_url": "https://www.crusoe.ai/careers",
+      "ok": true,
+      "raw_count": 275,
+      "matched_count": 11
+    },
+    {
+      "name": "Databricks",
+      "category": "Data & AI",
+      "ats": "greenhouse",
+      "careers_url": "https://www.databricks.com/company/careers",
+      "ok": true,
+      "raw_count": 819,
+      "matched_count": 20
+    },
+    {
+      "name": "Datadog",
+      "category": "Cloud & Infra",
+      "ats": "greenhouse",
+      "careers_url": "https://careers.datadoghq.com",
+      "ok": true,
+      "raw_count": 396,
+      "matched_count": 0
+    },
+    {
+      "name": "Decagon",
+      "category": "AI / ML",
+      "ats": "ashby",
+      "careers_url": "https://decagon.ai/careers",
+      "ok": true,
+      "raw_count": 90,
+      "matched_count": 7
+    },
+    {
+      "name": "Descript",
+      "category": "Consumer",
+      "ats": "greenhouse",
+      "careers_url": "https://www.descript.com/careers",
+      "ok": true,
+      "raw_count": 11,
+      "matched_count": 2
+    },
+    {
+      "name": "Discord",
+      "category": "Consumer",
+      "ats": "greenhouse",
+      "careers_url": "https://discord.com/careers",
+      "ok": true,
+      "raw_count": 29,
+      "matched_count": 3
+    },
+    {
+      "name": "DoorDash",
+      "category": "Consumer",
+      "ats": "greenhouse",
+      "careers_url": "https://careers.doordash.com",
+      "ok": true,
+      "raw_count": 402,
+      "matched_count": 33
+    },
+    {
+      "name": "Drata",
+      "category": "Security",
+      "ats": "ashby",
+      "careers_url": "https://drata.com/careers",
+      "ok": true,
+      "raw_count": 2,
+      "matched_count": 0
+    },
+    {
+      "name": "Dropbox",
+      "category": "Consumer",
+      "ats": "greenhouse",
+      "careers_url": "https://jobs.dropbox.com",
+      "ok": true,
+      "raw_count": 83,
+      "matched_count": 0
+    },
+    {
+      "name": "Duolingo",
+      "category": "Consumer",
+      "ats": "greenhouse",
+      "careers_url": "https://careers.duolingo.com",
+      "ok": true,
+      "raw_count": 62,
+      "matched_count": 0
+    },
+    {
+      "name": "Elastic",
+      "category": "Cloud & Infra",
+      "ats": "greenhouse",
+      "careers_url": "https://www.elastic.co/about/careers/",
+      "ok": true,
+      "raw_count": 364,
+      "matched_count": 0
+    },
+    {
+      "name": "ElevenLabs",
+      "category": "AI / ML",
+      "ats": "ashby",
+      "careers_url": "https://elevenlabs.io/careers",
+      "ok": true,
+      "raw_count": 86,
+      "matched_count": 1
+    },
+    {
+      "name": "Epic Games",
+      "category": "Consumer",
+      "ats": "greenhouse",
+      "careers_url": "https://www.epicgames.com/site/en-US/careers",
+      "ok": true,
+      "raw_count": 113,
+      "matched_count": 0
+    },
+    {
+      "name": "Faire",
+      "category": "Consumer",
+      "ats": "greenhouse",
+      "careers_url": "https://www.faire.com/careers",
+      "ok": true,
+      "raw_count": 80,
+      "matched_count": 1
+    },
+    {
+      "name": "Fastly",
+      "category": "Cloud & Infra",
+      "ats": "greenhouse",
+      "careers_url": "https://www.fastly.com/about/careers",
+      "ok": true,
+      "raw_count": 51,
+      "matched_count": 3
+    },
+    {
+      "name": "Figma",
+      "category": "Enterprise SaaS",
+      "ats": "greenhouse",
+      "careers_url": "https://www.figma.com/careers/",
+      "ok": true,
+      "raw_count": 142,
+      "matched_count": 10
+    },
+    {
+      "name": "Figure AI",
+      "category": "Robotics & Autonomous",
+      "ats": "greenhouse",
+      "careers_url": "https://www.figure.ai/careers",
+      "ok": true,
+      "raw_count": 100,
+      "matched_count": 8
+    },
+    {
+      "name": "Fivetran",
+      "category": "Data & AI",
+      "ats": "greenhouse",
+      "careers_url": "https://www.fivetran.com/careers",
+      "ok": true,
+      "raw_count": 177,
+      "matched_count": 4
+    },
+    {
+      "name": "Flexport",
+      "category": "Enterprise SaaS",
+      "ats": "greenhouse",
+      "careers_url": "https://www.flexport.com/careers/",
+      "ok": true,
+      "raw_count": 220,
+      "matched_count": 1
+    },
+    {
+      "name": "GitLab",
+      "category": "Developer Tools",
+      "ats": "greenhouse",
+      "careers_url": "https://about.gitlab.com/jobs/",
+      "ok": true,
+      "raw_count": 232,
+      "matched_count": 0
+    },
+    {
+      "name": "Glean",
+      "category": "AI / ML",
+      "ats": "greenhouse",
+      "careers_url": "https://www.glean.com/careers",
+      "ok": true,
+      "raw_count": 115,
+      "matched_count": 19
+    },
+    {
+      "name": "Gorgias",
+      "category": "Enterprise SaaS",
+      "ats": "ashby",
+      "careers_url": "https://www.gorgias.com/careers",
+      "ok": true,
+      "raw_count": 11,
+      "matched_count": 0
+    },
+    {
+      "name": "Grafana Labs",
+      "category": "Cloud & Infra",
+      "ats": "greenhouse",
+      "careers_url": "https://grafana.com/about/careers/",
+      "ok": true,
+      "raw_count": 121,
+      "matched_count": 0
+    },
+    {
+      "name": "Gusto",
+      "category": "Fintech",
+      "ats": "greenhouse",
+      "careers_url": "https://gusto.com/about/careers",
+      "ok": true,
+      "raw_count": 81,
+      "matched_count": 2
+    },
+    {
+      "name": "Harvey",
+      "category": "AI / ML",
+      "ats": "ashby",
+      "careers_url": "https://www.harvey.ai/careers",
+      "ok": true,
+      "raw_count": 349,
+      "matched_count": 1
+    },
+    {
+      "name": "Hex",
+      "category": "Data & AI",
+      "ats": "ashby",
+      "careers_url": "https://hex.tech/careers/",
+      "ok": true,
+      "raw_count": 46,
+      "matched_count": 4
+    },
+    {
+      "name": "Hightouch",
+      "category": "Data & AI",
+      "ats": "ashby",
+      "careers_url": "https://hightouch.com/careers",
+      "ok": true,
+      "raw_count": 1,
+      "matched_count": 1
+    },
+    {
+      "name": "Honeycomb",
+      "category": "Cloud & Infra",
+      "ats": "greenhouse",
+      "careers_url": "https://www.honeycomb.io/careers/",
+      "ok": true,
+      "raw_count": 17,
+      "matched_count": 0
+    },
+    {
+      "name": "Instacart",
+      "category": "Consumer",
+      "ats": "greenhouse",
+      "careers_url": "https://instacart.careers",
+      "ok": true,
+      "raw_count": 107,
+      "matched_count": 0
+    },
+    {
+      "name": "Intel",
+      "category": "AI & Semiconductors",
+      "ats": "workday",
+      "careers_url": "https://jobs.intel.com",
+      "ok": true,
+      "raw_count": 80,
+      "matched_count": 4
+    },
+    {
+      "name": "Intercom",
+      "category": "Enterprise SaaS",
+      "ats": "greenhouse",
+      "careers_url": "https://www.intercom.com/careers",
+      "ok": true,
+      "raw_count": 134,
+      "matched_count": 0
+    },
+    {
+      "name": "Kalshi",
+      "category": "Fintech",
+      "ats": "ashby",
+      "careers_url": "https://kalshi.com/careers",
+      "ok": true,
+      "raw_count": 41,
+      "matched_count": 0
+    },
+    {
+      "name": "Klaviyo",
+      "category": "Enterprise SaaS",
+      "ats": "greenhouse",
+      "careers_url": "https://www.klaviyo.com/careers",
+      "ok": true,
+      "raw_count": 126,
+      "matched_count": 1
+    },
+    {
+      "name": "Lambda",
+      "category": "AI / ML",
+      "ats": "ashby",
+      "careers_url": "https://lambdalabs.com/careers",
+      "ok": true,
+      "raw_count": 113,
+      "matched_count": 11
+    },
+    {
+      "name": "LangChain",
+      "category": "AI / ML",
+      "ats": "ashby",
+      "careers_url": "https://www.langchain.com/careers",
+      "ok": true,
+      "raw_count": 104,
+      "matched_count": 4
+    },
+    {
+      "name": "Lattice",
+      "category": "Enterprise SaaS",
+      "ats": "greenhouse",
+      "careers_url": "https://lattice.com/careers",
+      "ok": true,
+      "raw_count": 5,
+      "matched_count": 0
+    },
+    {
+      "name": "LaunchDarkly",
+      "category": "Developer Tools",
+      "ats": "greenhouse",
+      "careers_url": "https://launchdarkly.com/careers/",
+      "ok": true,
+      "raw_count": 35,
+      "matched_count": 0
+    },
+    {
+      "name": "Linear",
+      "category": "Developer Tools",
+      "ats": "ashby",
+      "careers_url": "https://linear.app/careers",
+      "ok": true,
+      "raw_count": 31,
+      "matched_count": 0
+    },
+    {
+      "name": "Lucid Motors",
+      "category": "Robotics & Autonomous",
+      "ats": "greenhouse",
+      "careers_url": "https://www.lucidmotors.com/careers",
+      "ok": true,
+      "raw_count": 536,
+      "matched_count": 3
+    },
+    {
+      "name": "Lyft",
+      "category": "Consumer",
+      "ats": "greenhouse",
+      "careers_url": "https://www.lyft.com/careers",
+      "ok": true,
+      "raw_count": 140,
+      "matched_count": 4
+    },
+    {
+      "name": "Marvell",
+      "category": "AI & Semiconductors",
+      "ats": "workday",
+      "careers_url": "https://www.marvell.com/company/careers.html",
+      "ok": true,
+      "raw_count": 60,
+      "matched_count": 0
+    },
+    {
+      "name": "Match Group",
+      "category": "Consumer",
+      "ats": "lever",
+      "careers_url": "https://mtch.com/careers",
+      "ok": true,
+      "raw_count": 74,
+      "matched_count": 2
+    },
+    {
+      "name": "Mercor",
+      "category": "AI / ML",
+      "ats": "ashby",
+      "careers_url": "https://mercor.com/careers",
+      "ok": true,
+      "raw_count": 100,
+      "matched_count": 11
+    },
+    {
+      "name": "Mercury",
+      "category": "Fintech",
+      "ats": "greenhouse",
+      "careers_url": "https://mercury.com/jobs",
+      "ok": true,
+      "raw_count": 64,
+      "matched_count": 9
+    },
+    {
+      "name": "Merge",
+      "category": "Enterprise SaaS",
+      "ats": "ashby",
+      "careers_url": "https://www.merge.dev/careers",
+      "ok": true,
+      "raw_count": 18,
+      "matched_count": 1
+    },
+    {
+      "name": "Microsoft",
+      "category": "Big Tech",
+      "ats": "eightfold",
+      "careers_url": "https://careers.microsoft.com",
+      "ok": true,
+      "raw_count": 116,
+      "matched_count": 30
+    },
+    {
+      "name": "Miro",
+      "category": "Enterprise SaaS",
+      "ats": "ashby",
+      "careers_url": "https://miro.com/careers/",
+      "ok": true,
+      "raw_count": 12,
+      "matched_count": 0
+    },
+    {
+      "name": "Mixpanel",
+      "category": "Enterprise SaaS",
+      "ats": "greenhouse",
+      "careers_url": "https://mixpanel.com/about/careers/",
+      "ok": true,
+      "raw_count": 40,
+      "matched_count": 3
+    },
+    {
+      "name": "Modal",
+      "category": "AI / ML",
+      "ats": "ashby",
+      "careers_url": "https://modal.com/careers",
+      "ok": true,
+      "raw_count": 63,
+      "matched_count": 0
+    },
+    {
+      "name": "Modern Treasury",
+      "category": "Fintech",
+      "ats": "ashby",
+      "careers_url": "https://www.moderntreasury.com/careers",
+      "ok": true,
+      "raw_count": 3,
+      "matched_count": 1
+    },
+    {
+      "name": "MongoDB",
+      "category": "Cloud & Infra",
+      "ats": "greenhouse",
+      "careers_url": "https://www.mongodb.com/careers",
+      "ok": true,
+      "raw_count": 435,
+      "matched_count": 6
+    },
+    {
+      "name": "MotherDuck",
+      "category": "Data & AI",
+      "ats": "ashby",
+      "careers_url": "https://motherduck.com/careers/",
+      "ok": true,
+      "raw_count": 7,
+      "matched_count": 0
+    },
+    {
+      "name": "Motive",
+      "category": "Enterprise SaaS",
+      "ats": "greenhouse",
+      "careers_url": "https://gomotive.com/company/careers/",
+      "ok": true,
+      "raw_count": 178,
+      "matched_count": 1
+    },
+    {
+      "name": "Neon",
+      "category": "Cloud & Infra",
+      "ats": "ashby",
+      "careers_url": "https://neon.tech/careers",
+      "ok": true,
+      "raw_count": 1,
+      "matched_count": 0
+    },
+    {
+      "name": "Netflix",
+      "category": "Big Tech",
+      "ats": "eightfold",
+      "careers_url": "https://jobs.netflix.com",
+      "ok": true,
+      "raw_count": 95,
+      "matched_count": 35
+    },
+    {
+      "name": "Netlify",
+      "category": "Developer Tools",
+      "ats": "greenhouse",
+      "careers_url": "https://www.netlify.com/careers/",
+      "ok": true,
+      "raw_count": 5,
+      "matched_count": 0
+    },
+    {
+      "name": "New Relic",
+      "category": "Cloud & Infra",
+      "ats": "greenhouse",
+      "careers_url": "https://newrelic.com/about/culture",
+      "ok": true,
+      "raw_count": 42,
+      "matched_count": 0
+    },
+    {
+      "name": "Nextdoor",
+      "category": "Consumer",
+      "ats": "greenhouse",
+      "careers_url": "https://about.nextdoor.com/careers/",
+      "ok": true,
+      "raw_count": 26,
+      "matched_count": 2
+    },
+    {
+      "name": "Notion",
+      "category": "Enterprise SaaS",
+      "ats": "ashby",
+      "careers_url": "https://www.notion.so/careers",
+      "ok": true,
+      "raw_count": 172,
+      "matched_count": 16
+    },
+    {
+      "name": "Nuro",
+      "category": "Robotics & Autonomous",
+      "ats": "greenhouse",
+      "careers_url": "https://www.nuro.ai/careers",
+      "ok": true,
+      "raw_count": 92,
+      "matched_count": 32
+    },
+    {
+      "name": "NVIDIA",
+      "category": "AI & Semiconductors",
+      "ats": "workday",
+      "careers_url": "https://www.nvidia.com/en-us/about-nvidia/careers/",
+      "ok": true,
+      "raw_count": 101,
+      "matched_count": 62
+    },
+    {
+      "name": "Okta",
+      "category": "Security",
+      "ats": "greenhouse",
+      "careers_url": "https://www.okta.com/company/careers/",
+      "ok": true,
+      "raw_count": 342,
+      "matched_count": 3
+    },
+    {
+      "name": "Omni",
+      "category": "Data & AI",
+      "ats": "ashby",
+      "careers_url": "https://omni.co/careers",
+      "ok": true,
+      "raw_count": 31,
+      "matched_count": 3
+    },
+    {
+      "name": "OpenAI",
+      "category": "AI / ML",
+      "ats": "ashby",
+      "careers_url": "https://openai.com/careers",
+      "ok": true,
+      "raw_count": 881,
+      "matched_count": 148
+    },
+    {
+      "name": "OpenSea",
+      "category": "Fintech",
+      "ats": "ashby",
+      "careers_url": "https://opensea.io/careers",
+      "ok": true,
+      "raw_count": 2,
+      "matched_count": 0
+    },
+    {
+      "name": "Outreach",
+      "category": "Enterprise SaaS",
+      "ats": "lever",
+      "careers_url": "https://www.outreach.io/company/careers",
+      "ok": true,
+      "raw_count": 16,
+      "matched_count": 0
+    },
+    {
+      "name": "PagerDuty",
+      "category": "Cloud & Infra",
+      "ats": "greenhouse",
+      "careers_url": "https://www.pagerduty.com/careers/",
+      "ok": true,
+      "raw_count": 52,
+      "matched_count": 0
+    },
+    {
+      "name": "Palantir",
+      "category": "Enterprise SaaS",
+      "ats": "lever",
+      "careers_url": "https://www.palantir.com/careers/",
+      "ok": true,
+      "raw_count": 308,
+      "matched_count": 6
+    },
+    {
+      "name": "Patreon",
+      "category": "Consumer",
+      "ats": "ashby",
+      "careers_url": "https://www.patreon.com/careers",
+      "ok": true,
+      "raw_count": 16,
+      "matched_count": 2
+    },
+    {
+      "name": "PayPal",
+      "category": "Fintech",
+      "ats": "eightfold",
+      "careers_url": "https://careers.pypl.com",
+      "ok": true,
+      "raw_count": 64,
+      "matched_count": 26
+    },
+    {
+      "name": "Perplexity",
+      "category": "AI / ML",
+      "ats": "ashby",
+      "careers_url": "https://www.perplexity.ai/hub/careers",
+      "ok": true,
+      "raw_count": 146,
+      "matched_count": 0
+    },
+    {
+      "name": "Phantom",
+      "category": "Fintech",
+      "ats": "ashby",
+      "careers_url": "https://phantom.app/jobs",
+      "ok": true,
+      "raw_count": 19,
+      "matched_count": 0
+    },
+    {
+      "name": "Physical Intelligence",
+      "category": "Robotics & Autonomous",
+      "ats": "ashby",
+      "careers_url": "https://www.physicalintelligence.company/",
+      "ok": true,
+      "raw_count": 44,
+      "matched_count": 6
+    },
+    {
+      "name": "Pika",
+      "category": "AI / ML",
+      "ats": "ashby",
+      "careers_url": "https://pika.art/careers",
+      "ok": true,
+      "raw_count": 17,
+      "matched_count": 1
+    },
+    {
+      "name": "Pinecone",
+      "category": "Data & AI",
+      "ats": "ashby",
+      "careers_url": "https://www.pinecone.io/careers/",
+      "ok": true,
+      "raw_count": 9,
+      "matched_count": 0
+    },
+    {
+      "name": "Pinterest",
+      "category": "Consumer",
+      "ats": "greenhouse",
+      "careers_url": "https://www.pinterestcareers.com",
+      "ok": true,
+      "raw_count": 137,
+      "matched_count": 8
+    },
+    {
+      "name": "Plaid",
+      "category": "Fintech",
+      "ats": "ashby",
+      "careers_url": "https://plaid.com/careers/",
+      "ok": true,
+      "raw_count": 139,
+      "matched_count": 8
+    },
+    {
+      "name": "PlanetScale",
+      "category": "Cloud & Infra",
+      "ats": "greenhouse",
+      "careers_url": "https://planetscale.com/careers",
+      "ok": true,
+      "raw_count": 5,
+      "matched_count": 1
+    },
+    {
+      "name": "Polymarket",
+      "category": "Fintech",
+      "ats": "ashby",
+      "careers_url": "https://polymarket.com/careers",
+      "ok": true,
+      "raw_count": 29,
+      "matched_count": 0
+    },
+    {
+      "name": "PostHog",
+      "category": "Developer Tools",
+      "ats": "ashby",
+      "careers_url": "https://posthog.com/careers",
+      "ok": true,
+      "raw_count": 11,
+      "matched_count": 0
+    },
+    {
+      "name": "Pure Storage",
+      "category": "Cloud & Infra",
+      "ats": "greenhouse",
+      "careers_url": "https://www.purestorage.com/company/careers.html",
+      "ok": true,
+      "raw_count": 449,
+      "matched_count": 12
+    },
+    {
+      "name": "Qualcomm",
+      "category": "AI & Semiconductors",
+      "ats": "eightfold",
+      "careers_url": "https://careers.qualcomm.com",
+      "ok": true,
+      "raw_count": 120,
+      "matched_count": 3
+    },
+    {
+      "name": "Quora",
+      "category": "Consumer",
+      "ats": "ashby",
+      "careers_url": "https://www.quora.com/careers",
+      "ok": true,
+      "raw_count": 7,
+      "matched_count": 0
+    },
+    {
+      "name": "Ramp",
+      "category": "Fintech",
+      "ats": "ashby",
+      "careers_url": "https://ramp.com/careers",
+      "ok": true,
+      "raw_count": 187,
+      "matched_count": 12
+    },
+    {
+      "name": "Reddit",
+      "category": "Consumer",
+      "ats": "greenhouse",
+      "careers_url": "https://www.redditinc.com/careers",
+      "ok": true,
+      "raw_count": 175,
+      "matched_count": 2
+    },
+    {
+      "name": "Render",
+      "category": "Cloud & Infra",
+      "ats": "ashby",
+      "careers_url": "https://render.com/careers",
+      "ok": true,
+      "raw_count": 40,
+      "matched_count": 5
+    },
+    {
+      "name": "Replit",
+      "category": "Developer Tools",
+      "ats": "ashby",
+      "careers_url": "https://replit.com/careers",
+      "ok": true,
+      "raw_count": 37,
+      "matched_count": 3
+    },
+    {
+      "name": "Resend",
+      "category": "Developer Tools",
+      "ats": "ashby",
+      "careers_url": "https://resend.com/careers",
+      "ok": true,
+      "raw_count": 8,
+      "matched_count": 0
+    },
+    {
+      "name": "Rigetti",
+      "category": "AI & Semiconductors",
+      "ats": "lever",
+      "careers_url": "https://www.rigetti.com/careers",
+      "ok": true,
+      "raw_count": 12,
+      "matched_count": 3
+    },
+    {
+      "name": "Riot Games",
+      "category": "Consumer",
+      "ats": "greenhouse",
+      "careers_url": "https://www.riotgames.com/en/work-with-us",
+      "ok": true,
+      "raw_count": 192,
+      "matched_count": 0
+    },
+    {
+      "name": "Ro",
+      "category": "Bio & Health Tech",
+      "ats": "lever",
+      "careers_url": "https://ro.co/careers/",
+      "ok": true,
+      "raw_count": 54,
+      "matched_count": 0
+    },
+    {
+      "name": "Robinhood",
+      "category": "Fintech",
+      "ats": "greenhouse",
+      "careers_url": "https://careers.robinhood.com",
+      "ok": true,
+      "raw_count": 179,
+      "matched_count": 23
+    },
+    {
+      "name": "Roblox",
+      "category": "Consumer",
+      "ats": "greenhouse",
+      "careers_url": "https://careers.roblox.com",
+      "ok": true,
+      "raw_count": 259,
+      "matched_count": 85
+    },
+    {
+      "name": "Rogo",
+      "category": "AI / ML",
+      "ats": "ashby",
+      "careers_url": "https://rogo.ai/careers",
+      "ok": true,
+      "raw_count": 107,
+      "matched_count": 0
+    },
+    {
+      "name": "Rubrik",
+      "category": "Cloud & Infra",
+      "ats": "greenhouse",
+      "careers_url": "https://www.rubrik.com/company/careers",
+      "ok": true,
+      "raw_count": 231,
+      "matched_count": 8
+    },
+    {
+      "name": "Runway",
+      "category": "AI / ML",
+      "ats": "ashby",
+      "careers_url": "https://runwayml.com/careers",
+      "ok": true,
+      "raw_count": 3,
+      "matched_count": 0
+    },
+    {
+      "name": "Salesforce",
+      "category": "Enterprise SaaS",
+      "ats": "workday",
+      "careers_url": "https://careers.salesforce.com",
+      "ok": true,
+      "raw_count": 114,
+      "matched_count": 10
+    },
+    {
+      "name": "Samsara",
+      "category": "Enterprise SaaS",
+      "ats": "greenhouse",
+      "careers_url": "https://www.samsara.com/company/careers",
+      "ok": true,
+      "raw_count": 307,
+      "matched_count": 1
+    },
+    {
+      "name": "Sardine",
+      "category": "Fintech",
+      "ats": "ashby",
+      "careers_url": "https://www.sardine.ai/careers",
+      "ok": true,
+      "raw_count": 33,
+      "matched_count": 0
+    },
+    {
+      "name": "Scale AI",
+      "category": "AI / ML",
+      "ats": "greenhouse",
+      "careers_url": "https://scale.com/careers",
+      "ok": true,
+      "raw_count": 160,
+      "matched_count": 11
+    },
+    {
+      "name": "Sentry",
+      "category": "Developer Tools",
+      "ats": "ashby",
+      "careers_url": "https://sentry.io/careers/",
+      "ok": true,
+      "raw_count": 39,
+      "matched_count": 6
+    },
+    {
+      "name": "Sierra",
+      "category": "AI / ML",
+      "ats": "ashby",
+      "careers_url": "https://sierra.ai/careers",
+      "ok": true,
+      "raw_count": 200,
+      "matched_count": 28
+    },
+    {
+      "name": "Skydio",
+      "category": "Robotics & Autonomous",
+      "ats": "ashby",
+      "careers_url": "https://www.skydio.com/careers",
+      "ok": true,
+      "raw_count": 186,
+      "matched_count": 14
+    },
+    {
+      "name": "Snorkel AI",
+      "category": "AI / ML",
+      "ats": "greenhouse",
+      "careers_url": "https://snorkel.ai/careers/",
+      "ok": true,
+      "raw_count": 38,
+      "matched_count": 1
+    },
+    {
+      "name": "Snowflake",
+      "category": "Data & AI",
+      "ats": "ashby",
+      "careers_url": "https://careers.snowflake.com",
+      "ok": true,
+      "raw_count": 418,
+      "matched_count": 27
+    },
+    {
+      "name": "Snyk",
+      "category": "Security",
+      "ats": "ashby",
+      "careers_url": "https://snyk.io/careers/",
+      "ok": true,
+      "raw_count": 34,
+      "matched_count": 0
+    },
+    {
+      "name": "SoFi",
+      "category": "Fintech",
+      "ats": "greenhouse",
+      "careers_url": "https://www.sofi.com/careers/",
+      "ok": true,
+      "raw_count": 60,
+      "matched_count": 1
+    },
+    {
+      "name": "Spotify",
+      "category": "Consumer",
+      "ats": "lever",
+      "careers_url": "https://www.lifeatspotify.com/jobs",
+      "ok": true,
+      "raw_count": 104,
+      "matched_count": 0
+    },
+    {
+      "name": "Strava",
+      "category": "Consumer",
+      "ats": "ashby",
+      "careers_url": "https://www.strava.com/careers",
+      "ok": true,
+      "raw_count": 27,
+      "matched_count": 1
+    },
+    {
+      "name": "Stripe",
+      "category": "Fintech",
+      "ats": "greenhouse",
+      "careers_url": "https://stripe.com/jobs",
+      "ok": true,
+      "raw_count": 738,
+      "matched_count": 7
+    },
+    {
+      "name": "Substack",
+      "category": "Consumer",
+      "ats": "ashby",
+      "careers_url": "https://substack.com/jobs",
+      "ok": true,
+      "raw_count": 21,
+      "matched_count": 5
+    },
+    {
+      "name": "Sumo Logic",
+      "category": "Cloud & Infra",
+      "ats": "greenhouse",
+      "careers_url": "https://www.sumologic.com/company/careers/",
+      "ok": true,
+      "raw_count": 26,
+      "matched_count": 0
+    },
+    {
+      "name": "Supabase",
+      "category": "Developer Tools",
+      "ats": "ashby",
+      "careers_url": "https://supabase.com/careers",
+      "ok": true,
+      "raw_count": 79,
+      "matched_count": 0
+    },
+    {
+      "name": "Tailscale",
+      "category": "Cloud & Infra",
+      "ats": "greenhouse",
+      "careers_url": "https://tailscale.com/careers",
+      "ok": true,
+      "raw_count": 89,
+      "matched_count": 0
+    },
+    {
+      "name": "Temporal",
+      "category": "Cloud & Infra",
+      "ats": "ashby",
+      "careers_url": "https://temporal.io/careers",
+      "ok": true,
+      "raw_count": 98,
+      "matched_count": 4
+    },
+    {
+      "name": "Toast",
+      "category": "Fintech",
+      "ats": "greenhouse",
+      "careers_url": "https://careers.toasttab.com",
+      "ok": true,
+      "raw_count": 274,
+      "matched_count": 0
+    },
+    {
+      "name": "Together AI",
+      "category": "AI / ML",
+      "ats": "greenhouse",
+      "careers_url": "https://www.together.ai/careers",
+      "ok": true,
+      "raw_count": 86,
+      "matched_count": 6
+    },
+    {
+      "name": "Twilio",
+      "category": "Cloud & Infra",
+      "ats": "greenhouse",
+      "careers_url": "https://www.twilio.com/en-us/company/jobs",
+      "ok": true,
+      "raw_count": 99,
+      "matched_count": 0
+    },
+    {
+      "name": "Twitch",
+      "category": "Consumer",
+      "ats": "greenhouse",
+      "careers_url": "https://www.twitch.tv/jobs/",
+      "ok": true,
+      "raw_count": 50,
+      "matched_count": 6
+    },
+    {
+      "name": "Uniswap",
+      "category": "Fintech",
+      "ats": "ashby",
+      "careers_url": "https://boards.ashbyhq.com/uniswap",
+      "ok": true,
+      "raw_count": 7,
+      "matched_count": 0
+    },
+    {
+      "name": "Upgrade",
+      "category": "Fintech",
+      "ats": "greenhouse",
+      "careers_url": "https://www.upgrade.com/careers/",
+      "ok": true,
+      "raw_count": 25,
+      "matched_count": 0
+    },
+    {
+      "name": "Upwork",
+      "category": "Consumer",
+      "ats": "greenhouse",
+      "careers_url": "https://www.upwork.com/careers",
+      "ok": true,
+      "raw_count": 4,
+      "matched_count": 0
+    },
+    {
+      "name": "Vanta",
+      "category": "Security",
+      "ats": "ashby",
+      "careers_url": "https://www.vanta.com/company/careers",
+      "ok": true,
+      "raw_count": 47,
+      "matched_count": 0
+    },
+    {
+      "name": "Vercel",
+      "category": "Developer Tools",
+      "ats": "greenhouse",
+      "careers_url": "https://vercel.com/careers",
+      "ok": true,
+      "raw_count": 81,
+      "matched_count": 7
+    },
+    {
+      "name": "Verkada",
+      "category": "Security",
+      "ats": "greenhouse",
+      "careers_url": "https://www.verkada.com/careers/",
+      "ok": true,
+      "raw_count": 345,
+      "matched_count": 36
+    },
+    {
+      "name": "Watershed",
+      "category": "Enterprise SaaS",
+      "ats": "ashby",
+      "careers_url": "https://watershed.com/careers",
+      "ok": true,
+      "raw_count": 44,
+      "matched_count": 1
+    },
+    {
+      "name": "Waymo",
+      "category": "Robotics & Autonomous",
+      "ats": "greenhouse",
+      "careers_url": "https://waymo.com/careers/",
+      "ok": true,
+      "raw_count": 332,
+      "matched_count": 39
+    },
+    {
+      "name": "Wayve",
+      "category": "Robotics & Autonomous",
+      "ats": "ashby",
+      "careers_url": "https://wayve.ai/careers/",
+      "ok": true,
+      "raw_count": 144,
+      "matched_count": 14
+    },
+    {
+      "name": "Wealthfront",
+      "category": "Fintech",
+      "ats": "lever",
+      "careers_url": "https://www.wealthfront.com/careers",
+      "ok": true,
+      "raw_count": 16,
+      "matched_count": 3
+    },
+    {
+      "name": "Webflow",
+      "category": "Enterprise SaaS",
+      "ats": "ashby",
+      "careers_url": "https://webflow.com/careers",
+      "ok": true,
+      "raw_count": 31,
+      "matched_count": 0
+    },
+    {
+      "name": "Western Digital",
+      "category": "AI & Semiconductors",
+      "ats": "smartrecruiters",
+      "careers_url": "https://jobs.westerndigital.com",
+      "ok": true,
+      "raw_count": 266,
+      "matched_count": 1
+    },
+    {
+      "name": "Wing",
+      "category": "Robotics & Autonomous",
+      "ats": "greenhouse",
+      "careers_url": "https://wing.com/careers/",
+      "ok": true,
+      "raw_count": 40,
+      "matched_count": 2
+    },
+    {
+      "name": "Wise",
+      "category": "Fintech",
+      "ats": "greenhouse",
+      "careers_url": "https://wise.jobs",
+      "ok": true,
+      "raw_count": 18,
+      "matched_count": 0
+    },
+    {
+      "name": "Writer",
+      "category": "AI / ML",
+      "ats": "ashby",
+      "careers_url": "https://writer.com/careers/",
+      "ok": true,
+      "raw_count": 47,
+      "matched_count": 3
+    },
+    {
+      "name": "Zapier",
+      "category": "Enterprise SaaS",
+      "ats": "ashby",
+      "careers_url": "https://zapier.com/jobs",
+      "ok": true,
+      "raw_count": 6,
+      "matched_count": 0
+    },
+    {
+      "name": "Zip",
+      "category": "Enterprise SaaS",
+      "ats": "ashby",
+      "careers_url": "https://ziphq.com/careers",
+      "ok": true,
+      "raw_count": 112,
+      "matched_count": 5
+    },
+    {
+      "name": "Zoox",
+      "category": "Robotics & Autonomous",
+      "ats": "lever",
+      "careers_url": "https://zoox.com/careers/",
+      "ok": true,
+      "raw_count": 248,
+      "matched_count": 37
+    },
+    {
+      "name": "Zscaler",
+      "category": "Security",
+      "ats": "greenhouse",
+      "careers_url": "https://www.zscaler.com/careers",
+      "ok": true,
+      "raw_count": 360,
+      "matched_count": 2
+    }
+  ]
+}

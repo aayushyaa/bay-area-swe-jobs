@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SF Bay Area SWE &amp; Senior SWE Jobs — Updated Daily</title>
+  <meta
+    name="description"
+    content="Daily-updated tracker of Software Engineer and Senior Software Engineer openings across San Francisco Bay Area tech companies, sourced directly from official ATS APIs."
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">SF</div>
+        <div>
+          <h1>Bay Area SWE Jobs</h1>
+          <p class="subtitle">
+            Software Engineer &amp; Senior Software Engineer roles across SF Bay Area tech — refreshed every 24h directly from company ATS APIs.
+          </p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="sync-pill" id="sync-status" title="Last automated refresh">
+          <span class="pulse-dot"></span>
+          <span id="last-updated-text">Loading…</span>
+        </div>
+        <button type="button" class="btn btn-secondary" id="open-companies-btn">
+          Companies <span class="badge-inline" id="companies-total-badge">—</span>
+        </button>
+        <button type="button" class="btn btn-icon" id="theme-toggle" title="Toggle light/dark theme" aria-label="Toggle theme">
+          <span id="theme-icon">☀</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- KPI Cards -->
+    <section class="stats-grid" aria-label="Job statistics">
+      <button type="button" class="stat-card" data-quick="all">
+        <span class="stat-label">Total Open Roles</span>
+        <span class="stat-value" id="stat-total">—</span>
+        <span class="stat-sub" id="stat-level-split">— SWE · — Senior</span>
+      </button>
+
+      <button type="button" class="stat-card stat-card-accent" data-quick="new24h">
+        <span class="stat-label">New in Last 24h</span>
+        <span class="stat-value" id="stat-new-24h">—</span>
+        <span class="stat-sub">Freshly posted or discovered</span>
+      </button>
+
+      <button type="button" class="stat-card" data-quick="new7d">
+        <span class="stat-label">Posted Last 7 Days</span>
+        <span class="stat-value" id="stat-new-7d">—</span>
+        <span class="stat-sub">Recent openings</span>
+      </button>
+
+      <button type="button" class="stat-card" id="stat-companies-card">
+        <span class="stat-label">Companies Hiring</span>
+        <span class="stat-value" id="stat-companies">—</span>
+        <span class="stat-sub" id="stat-sources-health">ATS APIs monitored</span>
+      </button>
+    </section>
+
+    <!-- Quick Filter Tabs -->
+    <section class="tabs-row" aria-label="Quick filters">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab active" data-tab="all" role="tab" aria-selected="true">All Roles</button>
+        <button type="button" class="tab" data-tab="new24h" role="tab" aria-selected="false">
+          New (24h) <span class="tab-count" id="tab-count-24h">0</span>
+        </button>
+        <button type="button" class="tab" data-tab="new7d" role="tab" aria-selected="false">Last 7 Days</button>
+        <button type="button" class="tab" data-tab="swe" role="tab" aria-selected="false">Software Engineer</button>
+        <button type="button" class="tab" data-tab="senior" role="tab" aria-selected="false">Senior SWE</button>
+        <button type="button" class="tab" data-tab="saved" role="tab" aria-selected="false">
+          Saved ★ <span class="tab-count" id="tab-count-saved">0</span>
+        </button>
+      </div>
+
+      <div class="tabs-right">
+        <label class="checkbox-label">
+          <input type="checkbox" id="hide-applied-toggle" />
+          <span>Hide applied (<span id="applied-count">0</span>)</span>
+        </label>
+        <button type="button" class="btn btn-secondary btn-sm" id="export-csv-btn">Export CSV</button>
+      </div>
+    </section>
+
+    <!-- Search & Facet Filters -->
+    <section class="filters-panel" aria-label="Search and filter jobs">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Search title, company, team, or city… (press /)"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="select-group">
+        <select id="company-filter" aria-label="Filter by company">
+          <option value="">All Companies</option>
+        </select>
+
+        <select id="region-filter" aria-label="Filter by Bay Area region">
+          <option value="">All Bay Area Regions</option>
+          <option value="San Francisco">San Francisco</option>
+          <option value="South Bay">South Bay (SJ / MV / Sunnyvale / SC)</option>
+          <option value="Peninsula">Peninsula (Palo Alto / Menlo / SM / RWC)</option>
+          <option value="East Bay">East Bay (Oakland / Berkeley / Fremont)</option>
+          <option value="North Bay">North Bay</option>
+          <option value="Bay Area">Bay Area (General)</option>
+        </select>
+
+        <select id="category-filter" aria-label="Filter by industry category">
+          <option value="">All Categories</option>
+        </select>
+
+        <select id="sort-select" aria-label="Sort jobs">
+          <option value="newest">Sort: Newest First</option>
+          <option value="company">Sort: Company (A–Z)</option>
+          <option value="title">Sort: Title (A–Z)</option>
+        </select>
+
+        <button type="button" class="btn btn-ghost btn-sm" id="reset-filters-btn" hidden>Reset</button>
+      </div>
+    </section>
+
+    <!-- Results Header -->
+    <div class="results-bar">
+      <span id="results-summary">Loading jobs…</span>
+      <span class="results-hint" id="active-filter-chips"></span>
+    </div>
+
+    <!-- Error / Empty / Jobs Container -->
+    <div id="error-banner" class="error-banner" hidden></div>
+
+    <section class="jobs-table-wrap" aria-label="Job listings">
+      <table class="jobs-table" id="jobs-table">
+        <thead>
+          <tr>
+            <th class="col-role">Role &amp; Team</th>
+            <th class="col-company">Company</th>
+            <th class="col-level">Level</th>
+            <th class="col-location">Location</th>
+            <th class="col-date">Posted</th>
+            <th class="col-actions">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="jobs-tbody">
+          <tr>
+            <td colspan="6" class="loading-cell">Loading Bay Area Software Engineering positions…</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="pagination-bar" id="pagination-bar" hidden>
+      <button type="button" class="btn btn-secondary" id="load-more-btn">Load more jobs</button>
+      <span class="pagination-info" id="pagination-info"></span>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        Sourced directly from public company ATS APIs (Greenhouse, Ashby, Lever, Workday, Eightfold, SmartRecruiters, Amazon Jobs).
+        Bookmarks &amp; applied status stay private in your browser's <code>localStorage</code>.
+      </p>
+      <p>
+        Automated via GitHub Actions every 24 hours ·
+        <a href="https://github.com/aayushyaa" target="_blank" rel="noopener noreferrer">github.com/aayushyaa</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Companies & API Health Modal -->
+  <div class="modal-backdrop" id="companies-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-title">Monitored Bay Area Companies</h2>
+          <p class="modal-sub" id="modal-subtitle">Direct ATS API sources checked every 24 hours</p>
+        </div>
+        <button type="button" class="btn btn-icon" id="close-modal-btn" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-controls">
+        <input type="search" id="company-modal-search" placeholder="Filter companies or ATS provider…" />
+        <label class="checkbox-label">
+          <input type="checkbox" id="modal-hiring-only" checked />
+          <span>Only showing open Bay Area SWE roles</span>
+        </label>
+      </div>
+      <div class="modal-body">
+        <table class="companies-table">
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Category</th>
+              <th>ATS API</th>
+              <th class="num">Bay Area SWE</th>
+              <th class="num">Total Board</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="companies-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
