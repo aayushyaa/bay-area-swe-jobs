@@ -1,35 +1,35 @@
 {
-  "updated_at": "2026-12-13T05:28:26.429536Z",
-  "duration_seconds": 126.5,
-  "total_jobs": 1611,
-  "new_24h": 8,
-  "new_7d": 150,
-  "swe_count": 948,
-  "senior_swe_count": 663,
+  "updated_at": "2026-12-14T04:46:27.935235Z",
+  "duration_seconds": 162.3,
+  "total_jobs": 1612,
+  "new_24h": 0,
+  "new_7d": 140,
+  "swe_count": 947,
+  "senior_swe_count": 665,
   "jobs_with_salary": 1012,
-  "jobs_with_equity": 1160,
+  "jobs_with_equity": 1159,
   "median_base_swe": 240500,
   "median_base_senior": 213000,
   "companies_monitored": 189,
   "companies_hiring": 113,
-  "sources_ok": 184,
-  "sources_failed": 5,
-  "carried_forward": 54,
+  "sources_ok": 186,
+  "sources_failed": 3,
+  "carried_forward": 32,
   "by_region": {
-    "South Bay": 599,
+    "South Bay": 600,
     "San Francisco": 596,
     "Peninsula": 382,
     "Bay Area": 23,
     "East Bay": 11
   },
   "by_category": {
-    "Big Tech": 474,
+    "Big Tech": 473,
     "AI / ML": 365,
     "Robotics & Autonomous": 155,
     "Consumer": 155,
     "Fintech": 135,
+    "AI & Semiconductors": 80,
     "Data & AI": 80,
-    "AI & Semiconductors": 78,
     "Enterprise SaaS": 68,
     "Security": 41,
     "Cloud & Infra": 38,
@@ -54,7 +54,7 @@
       "careers_url": "https://careers.adyen.com",
       "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 239,
+      "raw_count": 238,
       "matched_count": 2
     },
     {
@@ -84,7 +84,7 @@
       "careers_url": "https://careers.airbnb.com",
       "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 179,
+      "raw_count": 178,
       "matched_count": 2
     },
     {
@@ -124,8 +124,8 @@
       "careers_url": "https://www.amazon.jobs",
       "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 275,
-      "matched_count": 177
+      "raw_count": 274,
+      "matched_count": 176
     },
     {
       "name": "Amplitude",
@@ -144,7 +144,7 @@
       "careers_url": "https://www.anduril.com/careers/",
       "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 2635,
+      "raw_count": 2634,
       "matched_count": 0
     },
     {
@@ -154,7 +154,7 @@
       "careers_url": "https://www.anthropic.com/careers",
       "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 718,
+      "raw_count": 720,
       "matched_count": 21
     },
     {
@@ -184,7 +184,7 @@
       "careers_url": "https://asana.com/jobs",
       "fiscal_year_start_month": 2,
       "ok": true,
-      "raw_count": 116,
+      "raw_count": 118,
       "matched_count": 1
     },
     {
@@ -223,9 +223,10 @@
       "ats": "workday",
       "careers_url": "https://www.autodesk.com/careers",
       "fiscal_year_start_month": 2,
-      "ok": true,
+      "ok": false,
       "raw_count": 0,
-      "matched_count": 0
+      "matched_count": 0,
+      "error": "HTTPError: HTTP Error 429: HTTP Error 429"
     },
     {
       "name": "Baseten",
@@ -274,7 +275,7 @@
       "careers_url": "https://block.xyz/careers",
       "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 187,
+      "raw_count": 186,
       "matched_count": 12
     },
     {
@@ -294,7 +295,7 @@
       "careers_url": "https://www.box.com/careers",
       "fiscal_year_start_month": 2,
       "ok": true,
-      "raw_count": 142,
+      "raw_count": 143,
       "matched_count": 9
     },
     {
@@ -304,7 +305,7 @@
       "careers_url": "https://www.brex.com/careers",
       "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 285,
+      "raw_count": 288,
       "matched_count": 8
     },
     {
@@ -313,10 +314,9 @@
       "ats": "workday",
       "careers_url": "https://www.broadcom.com/company/careers",
       "fiscal_year_start_month": 11,
-      "ok": false,
-      "raw_count": 0,
-      "matched_count": 0,
-      "error": "HTTPError: HTTP Error 429: HTTP Error 429"
+      "ok": true,
+      "raw_count": 1,
+      "matched_count": 0
     },
     {
       "name": "Buildkite",
@@ -366,7 +366,7 @@
       "careers_url": "https://www.chainguard.dev/careers",
       "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 100,
+      "raw_count": 97,
       "matched_count": 0
     },
     {
@@ -396,7 +396,7 @@
       "careers_url": "https://www.chime.com/careers/",
       "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 74,
+      "raw_count": 75,
       "matched_count": 17
     },
     {
@@ -436,7 +436,7 @@
       "careers_url": "https://clickhouse.com/company/careers",
       "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 213,
+      "raw_count": 214,
       "matched_count": 24
     },
     {
@@ -446,7 +446,7 @@
       "careers_url": "https://www.cloudflare.com/careers/",
       "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 551,
+      "raw_count": 553,
       "matched_count": 0
     },
     {
@@ -496,7 +496,7 @@
       "careers_url": "https://www.coreweave.com/careers",
       "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 330,
+      "raw_count": 329,
       "matched_count": 31
     },
     {
@@ -506,7 +506,7 @@
       "careers_url": "https://about.coursera.org/careers/",
       "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 44,
+      "raw_count": 45,
       "matched_count": 0
     },
     {
@@ -526,7 +526,7 @@
       "careers_url": "https://cribl.io/careers/",
       "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 74,
+      "raw_count": 72,
       "matched_count": 0
     },
     {
@@ -546,7 +546,7 @@
       "careers_url": "https://www.databricks.com/company/careers",
       "fiscal_year_start_month": 2,
       "ok": true,
-      "raw_count": 802,
+      "raw_count": 801,
       "matched_count": 17
     },
     {
@@ -596,7 +596,7 @@
       "careers_url": "https://careers.doordash.com",
       "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 401,
+      "raw_count": 400,
       "matched_count": 31
     },
     {
@@ -616,7 +616,7 @@
       "careers_url": "https://jobs.dropbox.com",
       "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 91,
+      "raw_count": 89,
       "matched_count": 0
     },
     {
@@ -626,7 +626,7 @@
       "careers_url": "https://careers.duolingo.com",
       "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 62,
+      "raw_count": 61,
       "matched_count": 0
     },
     {
@@ -636,7 +636,7 @@
       "careers_url": "https://www.elastic.co/about/careers/",
       "fiscal_year_start_month": 5,
       "ok": true,
-      "raw_count": 347,
+      "raw_count": 341,
       "matched_count": 0
     },
     {
@@ -686,7 +686,7 @@
       "careers_url": "https://www.figma.com/careers/",
       "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 147,
+      "raw_count": 146,
       "matched_count": 10
     },
     {
@@ -726,7 +726,7 @@
       "careers_url": "https://about.gitlab.com/jobs/",
       "fiscal_year_start_month": 2,
       "ok": true,
-      "raw_count": 229,
+      "raw_count": 230,
       "matched_count": 0
     },
     {
@@ -766,7 +766,7 @@
       "careers_url": "https://grafana.com/about/careers/",
       "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 118,
+      "raw_count": 116,
       "matched_count": 0
     },
     {
@@ -776,7 +776,7 @@
       "careers_url": "https://gusto.com/about/careers",
       "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 85,
+      "raw_count": 84,
       "matched_count": 2
     },
     {
@@ -786,7 +786,7 @@
       "careers_url": "https://www.harvey.ai/careers",
       "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 337,
+      "raw_count": 334,
       "matched_count": 1
     },
     {
@@ -835,10 +835,9 @@
       "ats": "workday",
       "careers_url": "https://jobs.intel.com",
       "fiscal_year_start_month": 1,
-      "ok": false,
-      "raw_count": 0,
-      "matched_count": 4,
-      "error": "HTTPError: HTTP Error 429: HTTP Error 429"
+      "ok": true,
+      "raw_count": 80,
+      "matched_count": 4
     },
     {
       "name": "Intercom",
@@ -927,7 +926,7 @@
       "careers_url": "https://www.lucidmotors.com/careers",
       "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 563,
+      "raw_count": 562,
       "matched_count": 4
     },
     {
@@ -946,10 +945,9 @@
       "ats": "workday",
       "careers_url": "https://www.marvell.com/company/careers.html",
       "fiscal_year_start_month": 2,
-      "ok": false,
-      "raw_count": 0,
-      "matched_count": 0,
-      "error": "HTTPError: HTTP Error 429: HTTP Error 429"
+      "ok": true,
+      "raw_count": 80,
+      "matched_count": 0
     },
     {
       "name": "Match Group",
@@ -1007,9 +1005,10 @@
       "ats": "eightfold",
       "careers_url": "https://careers.microsoft.com",
       "fiscal_year_start_month": 7,
-      "ok": true,
-      "raw_count": 111,
-      "matched_count": 28
+      "ok": false,
+      "raw_count": 0,
+      "matched_count": 28,
+      "error": "HTTPError: HTTP Error 429: HTTP Error 429"
     },
     {
       "name": "Miro",
@@ -1058,7 +1057,7 @@
       "careers_url": "https://www.mongodb.com/careers",
       "fiscal_year_start_month": 2,
       "ok": true,
-      "raw_count": 450,
+      "raw_count": 448,
       "matched_count": 5
     },
     {
@@ -1118,7 +1117,7 @@
       "careers_url": "https://newrelic.com/about/culture",
       "fiscal_year_start_month": 4,
       "ok": true,
-      "raw_count": 42,
+      "raw_count": 41,
       "matched_count": 0
     },
     {
@@ -1138,7 +1137,7 @@
       "careers_url": "https://www.notion.so/careers",
       "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 172,
+      "raw_count": 171,
       "matched_count": 15
     },
     {
@@ -1157,10 +1156,9 @@
       "ats": "workday",
       "careers_url": "https://www.nvidia.com/en-us/about-nvidia/careers/",
       "fiscal_year_start_month": 2,
-      "ok": false,
-      "raw_count": 0,
-      "matched_count": 46,
-      "error": "HTTPError: HTTP Error 429: HTTP Error 429"
+      "ok": true,
+      "raw_count": 80,
+      "matched_count": 48
     },
     {
       "name": "Okta",
@@ -1169,7 +1167,7 @@
       "careers_url": "https://www.okta.com/company/careers/",
       "fiscal_year_start_month": 2,
       "ok": true,
-      "raw_count": 343,
+      "raw_count": 340,
       "matched_count": 4
     },
     {
@@ -1259,7 +1257,7 @@
       "careers_url": "https://www.perplexity.ai/hub/careers",
       "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 146,
+      "raw_count": 147,
       "matched_count": 0
     },
     {
@@ -1359,7 +1357,7 @@
       "careers_url": "https://www.purestorage.com/company/careers.html",
       "fiscal_year_start_month": 2,
       "ok": true,
-      "raw_count": 454,
+      "raw_count": 455,
       "matched_count": 13
     },
     {
@@ -1469,7 +1467,7 @@
       "careers_url": "https://careers.robinhood.com",
       "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 188,
+      "raw_count": 181,
       "matched_count": 24
     },
     {
@@ -1489,7 +1487,7 @@
       "careers_url": "https://rogo.ai/careers",
       "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 102,
+      "raw_count": 101,
       "matched_count": 0
     },
     {
@@ -1499,7 +1497,7 @@
       "careers_url": "https://www.rubrik.com/company/careers",
       "fiscal_year_start_month": 2,
       "ok": true,
-      "raw_count": 230,
+      "raw_count": 228,
       "matched_count": 8
     },
     {
@@ -1529,7 +1527,7 @@
       "careers_url": "https://www.samsara.com/company/careers",
       "fiscal_year_start_month": 2,
       "ok": true,
-      "raw_count": 315,
+      "raw_count": 317,
       "matched_count": 1
     },
     {
@@ -1569,7 +1567,7 @@
       "careers_url": "https://sierra.ai/careers",
       "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 201,
+      "raw_count": 200,
       "matched_count": 28
     },
     {
@@ -1649,7 +1647,7 @@
       "careers_url": "https://stripe.com/jobs",
       "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 732,
+      "raw_count": 730,
       "matched_count": 7
     },
     {
@@ -1709,7 +1707,7 @@
       "careers_url": "https://careers.toasttab.com",
       "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 268,
+      "raw_count": 267,
       "matched_count": 0
     },
     {
@@ -1799,7 +1797,7 @@
       "careers_url": "https://www.verkada.com/careers/",
       "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 350,
+      "raw_count": 349,
       "matched_count": 35
     },
     {
@@ -1819,7 +1817,7 @@
       "careers_url": "https://waymo.com/careers/",
       "fiscal_year_start_month": 1,
       "ok": true,
-      "raw_count": 332,
+      "raw_count": 333,
       "matched_count": 38
     },
     {
@@ -1929,7 +1927,7 @@
       "careers_url": "https://www.zscaler.com/careers",
       "fiscal_year_start_month": 8,
       "ok": true,
-      "raw_count": 348,
+      "raw_count": 347,
       "matched_count": 2
     }
   ]
