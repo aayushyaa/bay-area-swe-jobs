@@ -78,13 +78,13 @@
   },
   {
     "date": "2026-12-16",
-    "updated_at": "2026-12-16T06:52:54.138911Z",
-    "total_jobs": 1588,
-    "new_24h": 38,
-    "swe_count": 931,
-    "senior_swe_count": 657,
-    "companies_hiring": 111,
-    "sources_ok": 188,
+    "updated_at": "2026-12-16T21:59:10.229201Z",
+    "total_jobs": 1570,
+    "new_24h": 33,
+    "swe_count": 924,
+    "senior_swe_count": 646,
+    "companies_hiring": 110,
+    "sources_ok": 186,
     "sources_total": 189
   }
 ]
