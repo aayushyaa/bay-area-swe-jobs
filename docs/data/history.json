@@ -97,5 +97,16 @@
     "companies_hiring": 110,
     "sources_ok": 185,
     "sources_total": 189
+  },
+  {
+    "date": "2026-12-18",
+    "updated_at": "2026-12-18T18:33:29.355683Z",
+    "total_jobs": 1593,
+    "new_24h": 15,
+    "swe_count": 928,
+    "senior_swe_count": 665,
+    "companies_hiring": 110,
+    "sources_ok": 184,
+    "sources_total": 189
   }
 ]
